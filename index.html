@@ -134,8 +134,17 @@ ul,ol{ margin:0; padding:0; }
 .site-header{ position:sticky; top:0; z-index:60; background:#fff; border-bottom:1px solid var(--line); }
 .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:24px; height:var(--header-h); }
 .logo{ display:inline-flex; align-items:center; flex:none; }
-.logo img{ height:50px; width:auto; }
-@media (max-width:759px){ .logo img{ height:40px; } }
+.site-header .logo{ width:clamp(200px, 16vw, 230px); }
+.site-header .logo img{ width:100%; height:auto; }
+@media (max-width:759px){
+  .header-inner{ gap:10px; }
+  .site-header .logo{ flex:0 1 184px; min-width:0; }
+  .header-actions .btn{ white-space:nowrap; }
+}
+@media (max-width:360px){
+  .site-header .header-inner{ padding-inline:14px; }
+  .site-header .header-actions .btn{ padding-inline:10px; font-size:.9rem; }
+}
 .main-nav{ display:none; }
 .main-nav ul{ list-style:none; display:flex; gap:22px; }
 .main-nav a{ color:var(--ink); text-decoration:none; font-weight:600; font-size:1rem; padding:6px 0; border-bottom:2px solid transparent; }
@@ -144,6 +153,7 @@ ul,ol{ margin:0; padding:0; }
 .header-actions .btn{ min-height:46px; padding:.55rem 1.05rem; font-size:1rem; }
 .only-mobile-header{ display:none !important; }
 @media (min-width:1180px){ .main-nav{ display:block; } }
+@media (min-width:1180px) and (max-width:1279px){ .main-nav ul{ gap:14px; } }
 @media (max-width:759px){
   .header-actions .hide-mobile{ display:none !important; }
   .only-mobile-header{ display:inline-flex !important; }
@@ -469,7 +479,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="https://lakeforestpediatrics.com/">
-      <img src="https://files.leadconnectorhq.com/file/6b05e59ed40dd20617f91865/lake-forest-pediatrics-logo.png" alt="Lake Forest Pediatric Associates" width="180" height="50">
+      <img src="https://files.leadconnectorhq.com/file/6b05e59ed40dd20617f91865/lake-forest-pediatrics-logo.png" alt="Lake Forest Pediatric Associates" width="384" height="118">
     </a>
     <nav class="main-nav" aria-label="On this page">
       <ul>
