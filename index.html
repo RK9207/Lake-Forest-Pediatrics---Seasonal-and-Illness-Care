@@ -168,9 +168,7 @@ ul,ol{ margin:0; padding:0; }
 .hero h1 > span{ display:block; color:var(--green-dk); }
 .hero-lead{ font-size:clamp(1.125rem, 1.05rem + .35vw, 1.3rem); line-height:1.7; color:var(--ink-2); max-width:34em; margin:calc(1.3 * clamp(16px, 2vw, 24px)) 0 calc(1.3 * clamp(20px, 2vw, 28px)); }
 .hero .cta-row{ gap:7.8px 12px; align-items:center; }
-.hero-proof{ list-style:none; display:flex; flex-wrap:wrap; gap:4px 16px; margin:calc(1.3 * clamp(16px, 2vw, 22px)) 0 0; padding:0; color:var(--ink-2); font-size:.9375rem; }
-.hero-proof li{ display:flex; align-items:center; gap:.45rem; }
-.hero-proof .icon, .hero-access .icon{ color:var(--green-dk); }
+.hero-access .icon{ color:var(--green-dk); }
 .hero-access{ margin-top:calc(1.3 * clamp(20px, 2.4vw, 32px)); padding:clamp(16px, 3vw, 28px); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--wash); }
 .hero-access h2{ display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:clamp(1.25rem, 2vw, 1.5rem); }
 .hero-access p{ margin:0; }
@@ -454,6 +452,49 @@ html.modal-open{ overflow:hidden; }
 /* ---------- Mode toggles (overview vs. selected office) ---------- */
 body[data-mode="overview"] .only-office{ display:none !important; }
 body[data-mode="office"] .only-overview{ display:none !important; }
+.trust-strip {
+  background: #155953;
+  color: #fff;
+}
+.trust-strip ul {
+  display: grid;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+.trust-strip li {
+  padding-block: 14px;
+}
+.trust-strip li + li {
+  border-block-start: 1px solid rgb(255 255 255 / 32%);
+}
+.trust-strip strong {
+  display: block;
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  line-height: 1.2;
+}
+.trust-strip span {
+  display: block;
+  margin-top: 4px;
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+@media (min-width: 760px) {
+  .trust-strip ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: 16px;
+  }
+  .trust-strip li {
+    padding: 8px clamp(14px, 2vw, 28px);
+  }
+  .trust-strip li:first-child {
+    padding-inline-start: 0;
+  }
+  .trust-strip li + li {
+    border-block-start: 0;
+    border-inline-start: 1px solid rgb(255 255 255 / 32%);
+  }
+}
 </style>
 </head>
 
@@ -515,10 +556,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         </a>
         <button class="btn btn-outline btn-lg js-open-form" type="button">Request Appointment</button>
       </div>
-      <ul class="hero-proof" role="list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Board-certified pediatricians</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>50+ years serving Lake County</li>
-      </ul>
       <div class="hero-access">
         <h2><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Morning Sick Call</h2>
         <p><strong>No appointment needed</strong> · 8–9 a.m. <span class="js-hero-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>.</p>
@@ -551,6 +588,25 @@ body[data-mode="office"] .only-overview{ display:none !important; }
              alt="A caregiver rests a hand on a child's forehead as they sit on a sofa">
       </picture>
     </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Practice credentials">
+  <div class="wrap">
+    <ul role="list">
+      <li>
+        <strong>50+ years</strong>
+        <span>Serving Lake County families</span>
+      </li>
+      <li>
+        <strong>Board-certified pediatricians</strong>
+        <span>Our care team also includes nurse practitioners</span>
+      </li>
+      <li>
+        <strong>Three local offices</strong>
+        <span>Lake Bluff, Lindenhurst, and Vernon Hills</span>
+      </li>
+    </ul>
   </div>
 </section>
 
