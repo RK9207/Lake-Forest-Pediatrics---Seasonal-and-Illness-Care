@@ -190,7 +190,6 @@ ul,ol{ margin:0; padding:0; }
 .img-ph figcaption strong{ font-size:1rem; letter-spacing:.02em; }
 .hero-media{ display:none; }
 .hero-media img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); }
-.img-ph--hero{ aspect-ratio:4/3; }
 @media (min-width:960px){
   .hero-media{ display:flex; flex-direction:column; align-items:flex-end; isolation:isolate; }
 }
@@ -203,7 +202,6 @@ ul,ol{ margin:0; padding:0; }
 }
 .hero-media > [data-image-id]:nth-child(even){ align-self:flex-start; }
 .hero-media > [data-image-id] + [data-image-id]{ margin-top:clamp(-28px, -1.8vw, -16px); }
-.hero-media .img-ph{ padding:10px; }
 .img-ph--provider{ aspect-ratio:4/5; max-width:300px; }
 
 /* ---------- Sections ---------- */
@@ -528,25 +526,21 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       </div>
     </div>
     <div class="hero-media">
-      <!-- Replace each figure with its approved 4:3 image. Keep its image ID. -->
-      <figure class="img-ph img-ph--hero" data-image-id="IMG-HERO-01" aria-hidden="true">
-        <figcaption>
-          <strong>IMG-HERO-01</strong>
-          <span>Caregiver and child on the couch</span>
-        </figcaption>
-      </figure>
-      <figure class="img-ph img-ph--hero" data-image-id="IMG-HERO-02" aria-hidden="true">
-        <figcaption>
-          <strong>IMG-HERO-02</strong>
-          <span>Caregiver makes the call</span>
-        </figcaption>
-      </figure>
-      <figure class="img-ph img-ph--hero" data-image-id="IMG-HERO-03" aria-hidden="true">
-        <figcaption>
-          <strong>IMG-HERO-03</strong>
-          <span>Getting ready for the visit</span>
-        </figcaption>
-      </figure>
+      <picture data-image-id="IMG-HERO-01">
+        <source media="(min-width: 960px)" srcset="https://files.leadconnectorhq.com/file/6b0b51c43abd658855176f44/h1-caregiver-comforting-child.webp">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1200" height="900" decoding="async"
+             alt="A caregiver rests a hand on a child's forehead as they sit on a sofa">
+      </picture>
+      <picture data-image-id="IMG-HERO-02">
+        <source media="(min-width: 960px)" srcset="https://files.leadconnectorhq.com/file/6b0b51c43abd658855176f4f/h2-caregiver-calling-pediatric-office.webp">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1200" height="900" decoding="async"
+             alt="A caregiver talks on the phone while a child leans against her shoulder">
+      </picture>
+      <picture data-image-id="IMG-HERO-03">
+        <source media="(min-width: 960px)" srcset="https://files.leadconnectorhq.com/file/6b0b51c4927691569c8483a5/h3-preparing-for-pediatric-visit.webp">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1200" height="900" decoding="async"
+             alt="A caregiver helps a child put on a jacket by the front door">
+      </picture>
     </div>
   </div>
 </section>
