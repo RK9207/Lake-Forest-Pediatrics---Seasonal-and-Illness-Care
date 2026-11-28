@@ -158,7 +158,6 @@ ul,ol{ margin:0; padding:0; }
 .hero h1 > span{ display:block; color:var(--green-dk); }
 .hero-lead{ font-size:clamp(1.125rem, 1.05rem + .35vw, 1.3rem); line-height:1.7; color:var(--ink-2); max-width:34em; margin:calc(1.3 * clamp(16px, 2vw, 24px)) 0 calc(1.3 * clamp(20px, 2vw, 28px)); }
 .hero .cta-row{ gap:7.8px 12px; align-items:center; }
-.hero-request{ display:inline-flex; align-items:center; min-height:44px; padding:0 6px; border:0; background:transparent; color:var(--blue); font:700 1rem var(--font); text-decoration:underline; cursor:pointer; }
 .hero-proof{ list-style:none; display:flex; flex-wrap:wrap; gap:4px 16px; margin:calc(1.3 * clamp(16px, 2vw, 22px)) 0 0; padding:0; color:var(--ink-2); font-size:.9375rem; }
 .hero-proof li{ display:flex; align-items:center; gap:.45rem; }
 .hero-proof .icon, .hero-access .icon{ color:var(--green-dk); }
@@ -501,10 +500,10 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       <h1 id="hero-title">Pediatric sick visits <span>in <span class="js-city">Lake County</span>, IL</span></h1>
       <p class="hero-lead">Call to ask about <strong>same-day availability</strong>. If your child’s clinician recommends testing, we can check for <strong>flu, RSV, or strep on-site</strong> to help guide care.</p>
       <div class="cta-row">
-        <a class="btn btn-call js-tel" href="tel:+18472951220">
+        <a class="btn btn-call btn-lg js-tel" href="tel:+18472951220">
           <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call <span class="js-phone">(847) 295-1220</span>
         </a>
-        <button class="hero-request js-open-form" type="button">Request Appointment</button>
+        <button class="btn btn-outline btn-lg js-open-form" type="button">Request Appointment</button>
       </div>
       <ul class="hero-proof" role="list">
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Board-certified pediatricians</li>
