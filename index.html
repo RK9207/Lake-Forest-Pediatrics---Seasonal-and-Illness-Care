@@ -191,10 +191,18 @@ ul,ol{ margin:0; padding:0; }
 .hero-media{ display:none; }
 .hero-media img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); }
 .img-ph--hero{ aspect-ratio:4/3; }
-.hero-media-main{ grid-column:1 / -1; }
 @media (min-width:960px){
-  .hero-media{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+  .hero-media{ display:flex; flex-direction:column; align-items:flex-end; isolation:isolate; }
 }
+.hero-media > [data-image-id]{
+  position:relative;
+  width:min(77%, 320px);
+  margin:0;
+  border-radius:var(--r-lg);
+  box-shadow:0 6px 18px rgb(24 40 36 / 13%);
+}
+.hero-media > [data-image-id]:nth-child(even){ align-self:flex-start; }
+.hero-media > [data-image-id] + [data-image-id]{ margin-top:clamp(-28px, -1.8vw, -16px); }
 .hero-media .img-ph{ padding:10px; }
 .img-ph--provider{ aspect-ratio:4/5; max-width:300px; }
 
@@ -520,8 +528,8 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       </div>
     </div>
     <div class="hero-media">
-      <!-- Replace each figure with its approved 4:3 image. Keep its image ID and main-image class where applicable. -->
-      <figure class="img-ph img-ph--hero hero-media-main" data-image-id="IMG-HERO-01" aria-hidden="true">
+      <!-- Replace each figure with its approved 4:3 image. Keep its image ID. -->
+      <figure class="img-ph img-ph--hero" data-image-id="IMG-HERO-01" aria-hidden="true">
         <figcaption>
           <strong>IMG-HERO-01</strong>
           <span>Caregiver and child on the couch</span>
