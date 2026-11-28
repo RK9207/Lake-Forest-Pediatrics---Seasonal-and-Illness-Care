@@ -521,7 +521,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       </ul>
       <div class="hero-access">
         <h2><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Morning Sick Call</h2>
-        <p><strong>No appointment needed</strong> · 8–9 a.m. <span class="js-hero-sick-days">on participating days</span></p>
+        <p><strong>No appointment needed</strong> · 8–9 a.m. <span class="js-hero-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>.</p>
         <a class="hero-access-link" href="#getting-seen">See hours and check-in instructions</a>
         <!-- Overview only: office chooser for missing/unknown ?location= -->
         <div class="office-chooser only-overview">
@@ -1117,7 +1117,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     setText(".js-phone", phone.display);
 
     setText(".js-city", o ? o.name : "Lake County");
-    setText(".js-hero-sick-days", o ? o.sickDays : "on participating days");
+    setText(".js-hero-sick-days", o ? o.sickDays : OVERVIEW_DAYS);
     setText(".js-office-label-short", o ? "the " + o.name : "your");
     setText(".js-sick-days", o ? o.sickDays + " at the " + o.name + " office" : OVERVIEW_DAYS);
     setText(".js-office-lot", o ? "the " + o.name + " office" : "your office’s");
