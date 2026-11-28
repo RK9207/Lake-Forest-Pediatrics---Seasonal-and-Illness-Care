@@ -162,7 +162,7 @@ ul,ol{ margin:0; padding:0; }
 .hero-proof{ list-style:none; display:flex; flex-wrap:wrap; gap:4px 16px; margin:12px 0 0; padding:0; color:var(--ink-2); font-size:.9375rem; }
 .hero-proof li{ display:flex; align-items:center; gap:.45rem; }
 .hero-proof .icon, .hero-access .icon{ color:var(--green-dk); }
-.hero-access{ padding:clamp(16px, 3vw, 28px); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--wash); }
+.hero-access{ margin-top:16px; padding:clamp(16px, 3vw, 28px); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--wash); }
 .hero-access h2{ display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:clamp(1.25rem, 2vw, 1.5rem); }
 .hero-access p{ margin:0; }
 .hero-access-link{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; }
@@ -188,6 +188,10 @@ ul,ol{ margin:0; padding:0; }
 }
 .img-ph figcaption{ display:flex; flex-direction:column; gap:4px; font-size:.92rem; line-height:1.35; max-width:30ch; }
 .img-ph figcaption strong{ font-size:1rem; letter-spacing:.02em; }
+.hero-media{ display:none; }
+.hero-media img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); }
+.img-ph--hero{ aspect-ratio:4/3; }
+@media (min-width:960px){ .hero-media{ display:block; } }
 .img-ph--provider{ aspect-ratio:4/5; max-width:300px; }
 
 /* ---------- Sections ---------- */
@@ -496,20 +500,29 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Board-certified pediatricians</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>50+ years serving Lake County</li>
       </ul>
-    </div>
-    <div class="hero-access">
-      <h2><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Morning Sick Call</h2>
-      <p><strong>No appointment needed</strong> · 8–9 a.m. <span class="js-hero-sick-days">on participating days</span></p>
-      <a class="hero-access-link" href="#getting-seen">See hours and check-in instructions</a>
-      <!-- Overview only: office chooser for missing/unknown ?location= -->
-      <div class="office-chooser only-overview">
-        <p id="hero-chooser-label">Choose an office for hours and directions</p>
-        <div class="chip-row" role="group" aria-labelledby="hero-chooser-label">
-          <button class="chip js-pick-office" type="button" data-office="lake-bluff" aria-pressed="false">Lake Bluff</button>
-          <button class="chip js-pick-office" type="button" data-office="lindenhurst" aria-pressed="false">Lindenhurst</button>
-          <button class="chip js-pick-office" type="button" data-office="vernon-hills" aria-pressed="false">Vernon Hills</button>
+      <div class="hero-access">
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Morning Sick Call</h2>
+        <p><strong>No appointment needed</strong> · 8–9 a.m. <span class="js-hero-sick-days">on participating days</span></p>
+        <a class="hero-access-link" href="#getting-seen">See hours and check-in instructions</a>
+        <!-- Overview only: office chooser for missing/unknown ?location= -->
+        <div class="office-chooser only-overview">
+          <p id="hero-chooser-label">Choose an office for hours and directions</p>
+          <div class="chip-row" role="group" aria-labelledby="hero-chooser-label">
+            <button class="chip js-pick-office" type="button" data-office="lake-bluff" aria-pressed="false">Lake Bluff</button>
+            <button class="chip js-pick-office" type="button" data-office="lindenhurst" aria-pressed="false">Lindenhurst</button>
+            <button class="chip js-pick-office" type="button" data-office="vernon-hills" aria-pressed="false">Vernon Hills</button>
+          </div>
         </div>
       </div>
+    </div>
+    <div class="hero-media" data-image-id="IMG-HERO-01">
+      <!-- Replace the placeholder with an approved 4:3 caregiver-and-child photo. -->
+      <figure class="img-ph img-ph--hero" aria-hidden="true">
+        <figcaption>
+          <strong>IMG-HERO-01</strong>
+          <span>Caregiver and child at home · 4:3 landscape</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
