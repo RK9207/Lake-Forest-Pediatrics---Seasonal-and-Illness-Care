@@ -151,22 +151,25 @@ ul,ol{ margin:0; padding:0; }
 }
 
 /* ---------- Hero ---------- */
-.hero{ padding:40px 0 56px; }
-@media (min-width:960px){ .hero{ padding:64px 0 88px; } }
-.hero-grid{ display:grid; gap:36px; }
-@media (min-width:960px){ .hero-grid{ grid-template-columns:7fr 5fr; gap:56px; align-items:center; } }
-.hero-office{ display:flex; align-items:center; gap:.45rem; color:var(--green-dk); font-weight:600; font-size:1rem; margin:0 0 14px; }
-.hero h1{ font-size:clamp(2.25rem, 1.55rem + 2.9vw, 3.65rem); line-height:1.05; letter-spacing:-.02em; font-weight:700; max-width:15ch; margin:0 0 20px; }
-.hero-lead{ font-size:clamp(1.125rem, 1.05rem + .35vw, 1.3rem); color:var(--ink-2); max-width:34em; margin:0 0 20px; }
-.sickcall-cue{ display:flex; gap:12px; align-items:flex-start; background:var(--wash); border-left:4px solid var(--green); border-radius:0 var(--r-sm) var(--r-sm) 0; padding:12px 16px; margin:0 0 26px; max-width:36em; }
-.sickcall-cue .icon{ color:var(--green); margin-top:.2em; }
-.sickcall-cue p{ margin:0; }
-.sickcall-cue a{ font-weight:600; white-space:nowrap; }
-.hero-proof{ list-style:none; display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:26px; color:var(--ink-2); font-size:1rem; }
+.hero{ padding:clamp(32px, 5vw, 68px) 0; }
+.hero-grid{ display:grid; gap:clamp(22px, 4vw, 52px); }
+@media (min-width:960px){ .hero-grid{ grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); align-items:center; } }
+.hero h1{ font-size:clamp(2.25rem, 1.55rem + 2.9vw, 3.65rem); line-height:1.1; letter-spacing:-.035em; font-weight:700; margin:0; }
+.hero h1 > span{ display:block; color:var(--green-dk); }
+.hero-lead{ font-size:clamp(1.125rem, 1.05rem + .35vw, 1.3rem); color:var(--ink-2); max-width:34em; margin:14px 0 16px; }
+.hero .cta-row{ gap:0 12px; align-items:center; }
+.hero-request{ display:inline-flex; align-items:center; min-height:44px; padding:0 6px; border:0; background:transparent; color:var(--blue); font:700 1rem var(--font); text-decoration:underline; cursor:pointer; }
+.hero-proof{ list-style:none; display:flex; flex-wrap:wrap; gap:4px 16px; margin:12px 0 0; padding:0; color:var(--ink-2); font-size:.9375rem; }
 .hero-proof li{ display:flex; align-items:center; gap:.45rem; }
-.hero-proof .icon{ color:var(--green); }
-.google-badge{ display:inline-flex; align-items:center; gap:.5rem; border:1px solid var(--line); border-radius:999px; padding:6px 14px 6px 8px; background:#fff; color:var(--ink); }
-.g-mark{ width:26px; height:26px; border-radius:50%; background:#fff; border:1px solid var(--line); display:grid; place-items:center; font-weight:700; font-size:.95rem; color:var(--blue); }
+.hero-proof .icon, .hero-access .icon{ color:var(--green-dk); }
+.hero-access{ padding:clamp(16px, 3vw, 28px); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--wash); }
+.hero-access h2{ display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:clamp(1.25rem, 2vw, 1.5rem); }
+.hero-access p{ margin:0; }
+.hero-access-link{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; }
+.hero-access .office-chooser{ margin:0; padding-top:12px; border-top:1px solid var(--line); }
+.hero-access .office-chooser p{ margin:0 0 8px; }
+@media (max-width:420px){ .hero{ padding-block:26px; } .hero-lead{ font-size:1.0625rem; } }
+@media (max-width:639px){ .hero-access .chip{ padding-inline:9px; font-size:.9375rem; } }
 .stars{ color:#e0a800; letter-spacing:1px; }
 
 .office-chooser{ margin-top:22px; }
@@ -176,20 +179,6 @@ ul,ol{ margin:0; padding:0; }
 .chip:hover{ background:#eef5fc; }
 .chip[aria-pressed="true"]{ background:var(--blue); color:#fff; }
 
-.hero-media{ position:relative; }
-.after-hours-card{
-  position:absolute; left:16px; bottom:16px; max-width:290px;
-  background:#fff; border:1px solid var(--line); border-radius:var(--r-md);
-  padding:14px 16px; box-shadow:0 8px 24px rgba(24,40,36,.12);
-}
-.after-hours-card strong{ display:block; font-size:1rem; margin-bottom:2px; }
-.after-hours-card p{ margin:0 0 6px; font-size:.95rem; color:var(--ink-2); line-height:1.4; }
-.after-hours-card a{ font-weight:700; display:inline-flex; align-items:center; gap:.35rem; text-decoration:none; }
-@media (max-width:479px){
-  .after-hours-card{ position:static; max-width:none; margin-top:12px; box-shadow:none; }
-}
-
-/* ---------- Image placeholders ---------- */
 .img-ph{
   margin:0; width:100%; border-radius:var(--r-lg);
   background-color:#e9f7fc;
@@ -199,8 +188,6 @@ ul,ol{ margin:0; padding:0; }
 }
 .img-ph figcaption{ display:flex; flex-direction:column; gap:4px; font-size:.92rem; line-height:1.35; max-width:30ch; }
 .img-ph figcaption strong{ font-size:1rem; letter-spacing:.02em; }
-.img-ph--hero{ aspect-ratio:4/3; }
-@media (max-width:959px){ .img-ph--hero{ aspect-ratio:3/2; } }
 .img-ph--provider{ aspect-ratio:4/5; max-width:300px; }
 
 /* ---------- Sections ---------- */
@@ -497,63 +484,31 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-office">
-        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-        <span class="js-office-label">Lake Bluff, Lindenhurst and Vernon Hills, IL</span>
-      </p>
-      <h1 id="hero-title">Pediatric sick visits in <span class="js-city">Lake County</span></h1>
-      <p class="hero-lead">When your child is sick, you need a clear next step. Lake Forest Pediatric Associates offers same-day sick appointments when available, with on-site rapid flu, RSV and strep testing when your child’s clinician recommends it.</p>
-
-      <div class="sickcall-cue">
-        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-        <p><strong>No appointment needed for Morning Sick Call</strong>, 8–9 a.m. <span class="js-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>. <a href="#getting-seen">See how check-in works</a></p>
-      </div>
-
+      <h1 id="hero-title">Pediatric sick visits <span>in <span class="js-city">Lake County</span>, IL</span></h1>
+      <p class="hero-lead">Call to ask about <strong>same-day sick visits when available</strong>. If your child’s clinician recommends it, <strong>on-site flu, RSV, and strep testing</strong> can help guide your child’s care.</p>
       <div class="cta-row">
-        <a class="btn btn-call btn-lg js-tel" href="tel:+18472951220">
-          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us <span class="js-phone">(847) 295-1220</span>
+        <a class="btn btn-call js-tel" href="tel:+18472951220">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call <span class="js-phone">(847) 295-1220</span>
         </a>
-        <button class="btn btn-outline btn-lg js-open-form" type="button">Request Appointment</button>
+        <button class="hero-request js-open-form" type="button">Request Appointment</button>
       </div>
-
+      <ul class="hero-proof" role="list">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Board-certified pediatricians</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>50+ years serving Lake County</li>
+      </ul>
+    </div>
+    <div class="hero-access">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Morning Sick Call</h2>
+      <p><strong>No appointment needed</strong> · 8–9 a.m. <span class="js-hero-sick-days">on participating days</span></p>
+      <a class="hero-access-link" href="#getting-seen">See hours and check-in instructions</a>
       <!-- Overview only: office chooser for missing/unknown ?location= -->
       <div class="office-chooser only-overview">
-        <p id="hero-chooser-label">Choose your nearest office for hours and directions:</p>
+        <p id="hero-chooser-label">Choose an office for hours and directions</p>
         <div class="chip-row" role="group" aria-labelledby="hero-chooser-label">
           <button class="chip js-pick-office" type="button" data-office="lake-bluff" aria-pressed="false">Lake Bluff</button>
           <button class="chip js-pick-office" type="button" data-office="lindenhurst" aria-pressed="false">Lindenhurst</button>
           <button class="chip js-pick-office" type="button" data-office="vernon-hills" aria-pressed="false">Vernon Hills</button>
         </div>
-      </div>
-
-      <ul class="hero-proof">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Board-certified pediatricians</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>50+ years serving Lake County families</li>
-        <!-- GOOGLE BADGE: replace pending values with the verified rating/count for the matching office's Google Business Profile.
-             If the verified rating is modest, Step 5 should decide whether the badge stays in the hero (see RESEARCH.md §3 risk note). -->
-        <li>
-          <span class="google-badge">
-            <span class="g-mark" aria-hidden="true">G</span>
-            <span class="stars" aria-hidden="true">★★★★★</span>
-            <span><span class="pending">[X.X]</span> on Google · <span class="pending">[###]</span> reviews</span>
-          </span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="hero-media">
-      <!-- IMG-HERO-01 · replace with <img src="…" alt="…" width="1200" height="900" style="aspect-ratio:4/3;object-fit:cover;border-radius:12px"> (3:2 crop under 960px). Keep lower-left low-detail for the after-hours card. -->
-      <figure class="img-ph img-ph--hero" data-placeholder="IMG-HERO-01">
-        <figcaption>
-          <strong>IMG-HERO-01</strong>
-          <span>Hero lifestyle image · 4:3 landscape (3:2 crop on mobile)</span>
-          <span>Caregiver and child at home on a sick day; calm, reassuring</span>
-        </figcaption>
-      </figure>
-      <div class="after-hours-card">
-        <strong>Questions after hours?</strong>
-        <p>Medical professionals are on call 24 hours a day, 365 days a year.</p>
-        <a class="js-tel" href="tel:+18472951220"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="js-phone">(847) 295-1220</span></a>
       </div>
     </div>
   </div>
@@ -1122,7 +1077,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     setText(".js-phone", phone.display);
 
     setText(".js-city", o ? o.name : "Lake County");
-    setText(".js-office-label", o ? o.name + " office · Lake Forest Pediatric Associates" : "Lake Bluff, Lindenhurst and Vernon Hills, IL");
+    setText(".js-hero-sick-days", o ? o.sickDays : "on participating days");
     setText(".js-office-label-short", o ? "the " + o.name : "your");
     setText(".js-sick-days", o ? o.sickDays + " at the " + o.name + " office" : OVERVIEW_DAYS);
     setText(".js-office-lot", o ? "the " + o.name + " office" : "your office’s");
