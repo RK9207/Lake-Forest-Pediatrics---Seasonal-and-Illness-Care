@@ -209,7 +209,6 @@ ul,ol{ margin:0; padding:0; }
 }
 .hero-media > [data-image-id]:nth-child(even){ align-self:flex-end; }
 .hero-media > [data-image-id] + [data-image-id]{ margin-top:clamp(-28px, -1.8vw, -16px); }
-.img-ph--provider{ aspect-ratio:4/5; max-width:300px; }
 
 /* ---------- Sections ---------- */
 .section{ padding:56px 0; }
@@ -490,17 +489,58 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 }
 
 /* ---------- Team ---------- */
-.team{ background:var(--wash); }
-.team-grid{ display:grid; gap:36px; }
-@media (min-width:860px){ .team-grid{ grid-template-columns:300px 1fr; gap:64px; align-items:start; } }
-@media (max-width:859px){ .team-grid .img-ph--provider{ max-width:260px; } }
-.team-points{ list-style:none; display:grid; gap:18px; margin:24px 0 28px; }
-@media (min-width:1100px){ .team-points{ grid-template-columns:1fr 1fr; gap:22px 36px; } }
-.team-points li{ display:grid; grid-template-columns:28px 1fr; gap:12px; }
-.team-points .icon{ color:var(--green); width:24px; height:24px; margin-top:2px; }
-.team-points strong{ display:block; font-size:1.075rem; margin-bottom:2px; }
-.team-points span{ color:var(--ink-2); }
-.text-link{ display:inline-flex; align-items:center; gap:.4rem; font-weight:700; }
+.team { background: var(--wash); }
+.team-grid {
+  display: grid;
+  grid-template-areas: "intro" "portrait" "roles";
+  gap: 22px;
+}
+.team-intro { grid-area: intro; }
+.team-intro h2 { max-width: 28ch; margin-bottom: 12px; text-wrap: balance; }
+.team-intro p { max-width: 68ch; margin: 0 0 8px; text-wrap: pretty; color: var(--ink-2); font-size: 1.125rem; }
+.team-intro .text-link { min-height: 44px; }
+.team-portrait {
+  grid-area: portrait;
+  width: min(100%, 240px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #cfe2df;
+  border-radius: 18px;
+  background: #e4f1ee;
+}
+.team-portrait img, .team-portrait-placeholder { width: 100%; aspect-ratio: 4 / 5; }
+.team-portrait img { display: block; object-fit: cover; }
+.team-portrait-placeholder {
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  padding: 16px;
+  background: repeating-linear-gradient(135deg, #edf7f5 0 12px, #e4f1ee 12px 24px);
+  color: #285650;
+  text-align: center;
+}
+.team-portrait-placeholder span { font-size: .9375rem; }
+.team-roles { grid-area: roles; margin: 0; border-top: 1px solid var(--line); }
+.team-roles > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.team-roles dt { margin-bottom: 3px; font-size: 1.0625rem; font-weight: 700; }
+.team-roles dd { margin: 0; color: var(--ink-2); }
+@media (min-width: 860px) {
+  .team-grid {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    grid-template-areas: "portrait intro" "portrait roles";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 12px clamp(36px, 5vw, 72px);
+  }
+  .team-portrait { width: 100%; }
+  .team-roles > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 10px 22px;
+  }
+  .team-roles dt { margin-bottom: 0; }
+}
+.text-link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; }
 
 /* ---------- Reviews ---------- */
 .reviews-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px 40px; margin-bottom:32px; }
@@ -937,32 +977,33 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 <!-- ================= 4a. PEDIATRIC TEAM ================= -->
 <section class="section team" id="team" aria-labelledby="team-title">
   <div class="wrap team-grid">
-    <!-- IMG-PROVIDER-01 · real approved provider/team photo preferred. Replace with
-         <img src="…" alt="[Name, credentials], Lake Forest Pediatric Associates" width="600" height="750" style="aspect-ratio:4/5;object-fit:cover;border-radius:12px;max-width:300px"> -->
-    <figure class="img-ph img-ph--provider" data-placeholder="IMG-PROVIDER-01">
-      <figcaption>
+    <div class="team-intro">
+      <h2 class="h2" id="team-title">Meet the team behind your child’s sick visit</h2>
+      <p>Our pediatricians and nurse practitioners see children who are sick. During the visit, they’ll explain what they find and talk through what to do next.</p>
+      <a class="text-link" href="https://lakeforestpediatrics.com/about/providers/">Meet the pediatric team</a>
+    </div>
+
+    <figure class="team-portrait" data-placeholder="IMG-PROVIDER-01" aria-hidden="true">
+      <div class="team-portrait-placeholder">
         <strong>IMG-PROVIDER-01</strong>
-        <span>Provider or small-team portrait · 4:5 vertical, max 300 px wide</span>
-        <span>Real Lake Forest Pediatric Associates clinician preferred</span>
-      </figcaption>
+        <span>Approved clinician or team portrait · 4:5</span>
+      </div>
     </figure>
 
-    <div>
-      <h2 class="h2" id="team-title">A pediatric team close to home</h2>
-      <p style="color:var(--ink-2);font-size:1.125rem;max-width:40em">For more than 50 years, families from Lake County and beyond have turned to Lake Forest Pediatric Associates. The practice cares for children from newborns to age 22, and every day the schedule includes time for children who are sick.</p>
-
-      <ul class="team-points">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Board-certified pediatricians</strong><span>Certified by the American Board of Pediatrics, so your child is evaluated by doctors trained specifically in children’s health.</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Nurse practitioners with advanced pediatric training</strong><span>Master’s-level or higher nursing degrees, adding more appointment capacity for sick children.</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>RN patient educators by phone</strong><span>Registered nurses trained in pediatric telephone medicine help you decide whether a visit is needed.</span></div></li>
-        <!-- CONFIRM current hospital name (S20 lists "Catherine Gratz Griffin Lake Forest Hospital") before publishing -->
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Hospital connections</strong><span>Physicians are on staff at Northwestern Lake Forest Hospital and Ann &amp; Robert H. Lurie Children’s Hospital of Chicago, should your child need more care.</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>21 providers, three offices</strong><span>14 pediatricians and 7 nurse practitioners across Lake Bluff, Lindenhurst and Vernon Hills.</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Help day and night</strong><span>Medical professionals are on call 24 hours a day, 365 days a year.</span></div></li>
-      </ul>
-
-      <a class="text-link" href="https://lakeforestpediatrics.com/about/providers/" rel="noopener">Meet the pediatric team<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
+    <dl class="team-roles">
+      <div>
+        <dt>Board-certified pediatricians</dt>
+        <dd>Doctors trained in children’s health evaluate symptoms and discuss care options with you.</dd>
+      </div>
+      <div>
+        <dt>Nurse practitioners</dt>
+        <dd>Evaluate and care for children during sick visits, drawing on advanced pediatric training.</dd>
+      </div>
+      <div>
+        <dt>RN patient educators</dt>
+        <dd>Registered nurses trained in pediatric telephone medicine help you decide whether your child needs a visit.</dd>
+      </div>
+    </dl>
   </div>
 </section>
 
