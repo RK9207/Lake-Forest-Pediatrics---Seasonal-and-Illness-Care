@@ -386,46 +386,100 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 @media (max-width: 479px) { .anytime .btn-call, .route-foot .btn-call { width: 100%; } }
 
 /* ---------- Illness + testing ---------- */
+#testing .section-head {
+  display: grid;
+  max-width: none;
+  gap: 12px;
+  margin-bottom: clamp(22px, 3.25vw, 42px);
+}
+#testing .section-head h2 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+#testing .section-head p { max-width: 58ch; margin: 0; color: var(--ink-2); }
+
 .care-grid {
   display: grid;
   grid-template-areas: "symptoms" "tests" "guidance";
   gap: 24px;
 }
 @media (min-width: 960px) {
-  .care-grid {
+  #testing .section-head, .care-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(28px, 4vw, 56px);
+  }
+  #testing .section-head { align-items: center; }
+  .care-grid {
     grid-template-rows: auto 1fr;
     grid-template-areas: "symptoms tests" "guidance tests";
-    gap: 24px clamp(28px, 4vw, 56px);
     align-items: start;
   }
 }
-.care-symptoms { grid-area: symptoms; }
+.care-symptoms {
+  grid-area: symptoms;
+  padding: clamp(18px, 2.25vw, 28px);
+  border: 1px solid #d6e8e6;
+  border-radius: 16px;
+  background: #f1f8f7;
+}
 .care-guidance { grid-area: guidance; padding-top: 18px; border-top: 1px solid var(--line); }
 .care-symptoms h3, .care-guidance h3 { margin-bottom: 10px; font-size: 1.25rem; }
 .care-symptoms ul, .care-guidance ul { display: grid; gap: 6px; margin: 0; padding-inline-start: 1.1em; }
 .care-symptoms li::marker, .care-guidance li::marker { color: var(--green); }
-.care-symptoms p, .care-guidance p { margin: 10px 0 0; color: var(--ink-2); font-size: .97rem; }
+.care-symptoms p, .care-guidance p { margin: 12px 0 0; color: var(--ink-2); font-size: .97rem; }
+.care-guidance p {
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--plum);
+  border-radius: 0 8px 8px 0;
+  background: #f7eef2;
+  color: var(--plum);
+}
+.care-guidance a { color: inherit; font-weight: 700; }
+
 .care-tests {
   grid-area: tests;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border: 1px solid #d6e8e6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(23 77 74 / 9%);
 }
-.care-tests-intro, .care-tests-note { padding: 18px clamp(16px, 3vw, 26px); background: var(--wash); }
-.care-tests-intro h3 { margin-bottom: 6px; font-size: clamp(1.25rem, 2vw, 1.5rem); }
-.care-tests p { margin: 0; color: var(--ink-2); }
+.care-tests-intro, .care-tests-note { padding: clamp(16px, 2.75vw, 26px); }
+.care-tests-intro {
+  background: linear-gradient(115deg, #174d4a, #1c6259);
+  color: #fff;
+}
+.care-tests-intro h3 { margin-bottom: 8px; color: inherit; font-size: clamp(1.25rem, 2.25vw, 1.65rem); }
+.care-tests-intro p { margin: 0; color: #eef8f6; }
 .care-tests dl { margin: 0; }
 .care-tests dl > div {
   display: grid;
-  grid-template-columns: minmax(3.25rem, .7fr) minmax(0, 4fr);
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: start;
   gap: 8px 14px;
-  padding: 14px clamp(16px, 3vw, 26px);
-  border-top: 1px solid var(--line);
+  padding: 16px clamp(16px, 2.75vw, 26px);
 }
-.care-tests dt { color: var(--green-dk); font-weight: 700; }
+.care-tests dl > div + div { border-top: 1px solid var(--line); }
+.care-tests dl > div:nth-child(even) { background: #fbfdfc; }
+.care-tests dt {
+  justify-self: start;
+  min-width: 3.7rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #e7f3ef;
+  color: var(--green-dk);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
 .care-tests dd { margin: 0; color: var(--ink-2); }
-.care-tests-note { border-top: 1px solid var(--line); font-size: .9375rem; }
+.care-tests-note { border-top: 1px solid var(--line); background: #f1f8f7; font-size: .9375rem; }
+.care-tests-note p { margin: 0; color: var(--ink-2); }
 .care-tests-note p + p { margin-top: 8px; }
 
 /* ---------- Team ---------- */
