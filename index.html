@@ -408,14 +408,11 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   gap: 24px;
 }
 @media (min-width: 960px) {
-  #testing .section-head, .care-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(28px, 4vw, 56px);
-  }
-  #testing .section-head { align-items: center; }
   .care-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr;
     grid-template-areas: "symptoms tests" "guidance tests";
+    column-gap: clamp(28px, 4vw, 56px);
     align-items: start;
   }
 }
