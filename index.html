@@ -20,7 +20,7 @@ LOCATION SWITCHING
   Office data lives in the OFFICES object at the bottom of the file.
 
 PENDING / NEEDS CONFIRMATION (marked in the page with .pending or comments)
-  1. Google rating, review count, review text, GBP links per office (screenshots pending)
+  1. Google rating, review count, and approved Google review text per office (screenshots pending)
   2. Location tracking numbers (all offices use (847) 295-1220 for now)
   3. Exact ?location= values from the ads team
   4. Per-office GHL forms (one shared form ID supplied; verify office routing)
@@ -559,20 +559,44 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .text-link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; }
 
 /* ---------- Reviews ---------- */
-.reviews-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px 40px; margin-bottom:32px; }
-.reviews-head .section-head{ margin-bottom:0; }
-.rating-box{ display:flex; align-items:center; gap:16px; border:1px solid var(--line); border-radius:var(--r-lg); padding:14px 20px; }
-.rating-num{ font-size:2.4rem; font-weight:700; line-height:1; }
-.rating-meta{ font-size:.97rem; color:var(--ink-2); line-height:1.4; }
-.review-grid{ list-style:none; display:grid; gap:18px; }
-@media (min-width:700px){ .review-grid{ grid-template-columns:1fr 1fr; } }
-@media (min-width:1024px){ .review-grid{ grid-template-columns:repeat(3,1fr); gap:22px; } }
-@media (max-width:699px){ .review-grid li:nth-child(n+4){ display:none; } }
-.review{ height:100%; border:1px solid var(--line); border-radius:var(--r-md); padding:22px; display:flex; flex-direction:column; gap:12px; background:#fff; }
-.review blockquote{ margin:0; color:var(--ink); }
-.review footer{ margin-top:auto; font-size:.95rem; color:var(--ink-3); }
-.review footer strong{ color:var(--ink); display:block; }
-.reviews-cta{ margin-top:28px; }
+#reviews [hidden] { display: none !important; }
+.reviews-intro { margin-bottom: 20px; }
+.review-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--wash);
+}
+.review-summary p { margin: 0; color: var(--ink-2); }
+.review-summary .review-score { margin-top: 4px; color: var(--ink); font-size: 1.25rem; font-weight: 700; }
+.review-profile-links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.review-grid { display: grid; gap: 16px; margin-top: 22px; }
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.review-card blockquote { margin: 0; overflow-wrap: anywhere; }
+.review-card figcaption { margin-top: auto; color: var(--ink-2); font-size: .9375rem; font-weight: 700; }
+@media (max-width: 699px) {
+  .review-card:nth-child(n + 4) { display: none; }
+}
+@media (min-width: 700px) {
+  .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 /* ---------- Office ---------- */
 .office{ background:var(--wash); }
@@ -1039,37 +1063,22 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 </section>
 
 <!-- ================= 4b. GOOGLE REVIEWS ================= -->
-<!-- PENDING: verified rating, count, GBP link and verbatim review text per office (screenshots supplied separately).
-     Max 6 reviews on desktop, 3 on mobile (CSS hides 4–6 under 700px). Do not edit review wording beyond trimming with ellipses. -->
 <section class="section" id="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
-    <div class="reviews-head">
-      <div class="section-head">
-        <h2 id="reviews-title">What local parents say</h2>
-        <p>Google reviews from families who visit our <span class="js-review-office">Lake County offices</span>.</p>
+    <h2 class="reviews-intro h2" id="reviews-title">What local parents say</h2>
+    <div class="review-summary">
+      <div>
+        <p data-review-source>Choose an office to read its Google reviews.</p>
+        <p class="review-score" data-review-score hidden></p>
       </div>
-      <div class="rating-box">
-        <span class="rating-num"><span class="pending">[X.X]</span></span>
-        <div class="rating-meta">
-          <span class="stars" aria-hidden="true">★★★★★</span><br>
-          Average from <span class="pending">[###]</span> Google reviews
-        </div>
-      </div>
+      <a class="btn btn-outline" id="reviews-link" data-review-link hidden target="_blank" rel="noopener">Read all our Google reviews</a>
+      <ul class="review-profile-links" data-review-profiles aria-label="Google reviews by office">
+        <li><a class="btn btn-outline" data-google-office="lake-bluff" href="https://www.google.com/maps?cid=15893176911217282868" target="_blank" rel="noopener" aria-label="Lake Bluff Google reviews">Lake Bluff</a></li>
+        <li><a class="btn btn-outline" data-google-office="lindenhurst" href="https://www.google.com/maps?cid=11291608268123682040" target="_blank" rel="noopener" aria-label="Lindenhurst Google reviews">Lindenhurst</a></li>
+        <li><a class="btn btn-outline" data-google-office="vernon-hills" href="https://www.google.com/maps?cid=11708032221257888311" target="_blank" rel="noopener" aria-label="Vernon Hills Google reviews">Vernon Hills</a></li>
+      </ul>
     </div>
-
-    <ul class="review-grid">
-      <li><article class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p class="pending" style="white-space:normal;display:inline">Verbatim Google review text from approved screenshot (review 1).</p></blockquote><footer><strong>[Reviewer name]</strong>Google review</footer></article></li>
-      <li><article class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p class="pending" style="white-space:normal;display:inline">Verbatim Google review text from approved screenshot (review 2).</p></blockquote><footer><strong>[Reviewer name]</strong>Google review</footer></article></li>
-      <li><article class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p class="pending" style="white-space:normal;display:inline">Verbatim Google review text from approved screenshot (review 3).</p></blockquote><footer><strong>[Reviewer name]</strong>Google review</footer></article></li>
-      <li><article class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p class="pending" style="white-space:normal;display:inline">Verbatim Google review text from approved screenshot (review 4).</p></blockquote><footer><strong>[Reviewer name]</strong>Google review</footer></article></li>
-      <li><article class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p class="pending" style="white-space:normal;display:inline">Verbatim Google review text from approved screenshot (review 5).</p></blockquote><footer><strong>[Reviewer name]</strong>Google review</footer></article></li>
-      <li><article class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p class="pending" style="white-space:normal;display:inline">Verbatim Google review text from approved screenshot (review 6).</p></blockquote><footer><strong>[Reviewer name]</strong>Google review</footer></article></li>
-    </ul>
-
-    <div class="reviews-cta">
-      <!-- PENDING: replace href with each office's Google Business Profile reviews link (set in OFFICES.reviews) -->
-      <a class="btn btn-outline" id="reviews-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lake+Forest+Pediatric+Associates" target="_blank" rel="noopener">Read all our Google reviews</a>
-    </div>
+    <div class="review-grid" data-review-grid hidden></div>
   </div>
 </section>
 
@@ -1318,7 +1327,8 @@ body[data-mode="office"] .only-overview{ display:none !important; }
      phone: replace with each office's tracking number when supplied.
      map: Lake Bluff uses the brief's pb= embed verbatim. Lindenhurst and Vernon Hills use
           address-query placeholders; replace with pb= place embeds (never edit pb strings).
-     reviews: replace with each office's Google Business Profile reviews URL. */
+     Add office.googleReviews from verified Google data when approved.
+     Shape: { url, rating, count, quotes: [{ text, author }] }. */
   var MAIN = { display: "(847) 295-1220", tel: "+18472951220" };
 
   var OFFICES = {
@@ -1331,8 +1341,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       sickDays: "Monday–Saturday",
       hours: [["Monday–Friday","8 a.m.–5 p.m."],["Saturday","8 a.m.–12 p.m."],["Sunday","Closed"]],
       map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2952.421690236037!2d-87.86851899999999!3d42.269521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880f94c43d89e12f%3A0xdc8fe831f18bcf34!2sLake%20Forest%20Pediatric%20Associates!5e0!3m2!1sen!2sin!4v1795550403452!5m2!1sen!2sin",
-      directions: "https://www.google.com/maps/dir/?api=1&destination=917+Sherwood+Drive%2C+Lake+Bluff%2C+IL+60044",
-      reviews: "https://www.google.com/maps/search/?api=1&query=Lake+Forest+Pediatric+Associates+917+Sherwood+Drive+Lake+Bluff+IL"
+      directions: "https://www.google.com/maps/dir/?api=1&destination=917+Sherwood+Drive%2C+Lake+Bluff%2C+IL+60044"
     },
     "lindenhurst": {
       name: "Lindenhurst",
@@ -1343,8 +1352,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       sickDays: "Monday–Saturday",
       hours: [["Monday–Friday","8 a.m.–5 p.m."],["Saturday","8 a.m.–12 p.m."],["Sunday","Closed"]],
       map: "https://maps.google.com/maps?q=Lake%20Forest%20Pediatric%20Associates%2C%202592%20Grand%20Avenue%2C%20Lindenhurst%2C%20IL%2060046&z=15&output=embed",
-      directions: "https://www.google.com/maps/dir/?api=1&destination=2592+Grand+Avenue%2C+Lindenhurst%2C+IL+60046",
-      reviews: "https://www.google.com/maps/search/?api=1&query=Lake+Forest+Pediatric+Associates+2592+Grand+Avenue+Lindenhurst+IL"
+      directions: "https://www.google.com/maps/dir/?api=1&destination=2592+Grand+Avenue%2C+Lindenhurst%2C+IL+60046"
     },
     "vernon-hills": {
       name: "Vernon Hills",
@@ -1355,8 +1363,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       sickDays: "Monday–Friday",
       hours: [["Monday–Friday","8 a.m.–5 p.m."],["Saturday","Closed"],["Sunday","Closed"]],
       map: "https://maps.google.com/maps?q=Lake%20Forest%20Pediatric%20Associates%2C%20565%20Lakeview%20Pkwy%20Suite%20105%2C%20Vernon%20Hills%2C%20IL%2060061&z=15&output=embed",
-      directions: "https://www.google.com/maps/dir//565+Lakeview+Pkwy%2C+Suite+105+Vernon+Hills%2C+IL+60061+USA/",
-      reviews: "https://www.google.com/maps/search/?api=1&query=Lake+Forest+Pediatric+Associates+565+Lakeview+Pkwy+Vernon+Hills+IL"
+      directions: "https://www.google.com/maps/dir//565+Lakeview+Pkwy%2C+Suite+105+Vernon+Hills%2C+IL+60061+USA/"
     }
   };
   var ALIAS = { lakebluff: "lake-bluff", lindenhurst: "lindenhurst", vernonhills: "vernon-hills" };
@@ -1365,6 +1372,42 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   function norm(v){ return String(v || "").toLowerCase().replace(/[^a-z]/g, ""); }
   function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function setText(sel, txt){ $$(sel).forEach(function(el){ el.textContent = txt; }); }
+
+  function renderGoogleReviews(office, key) {
+    const section = document.getElementById("reviews");
+    const source = section.querySelector("[data-review-source]");
+    const score = section.querySelector("[data-review-score]");
+    const reviewLink = section.querySelector("[data-review-link]");
+    const profiles = section.querySelector("[data-review-profiles]");
+    const grid = section.querySelector("[data-review-grid]");
+    const profile = office && profiles.querySelector(`[data-google-office="${key}"]`);
+    const reviews = office?.googleReviews;
+  
+    source.textContent = profile
+      ? `Google reviews for our ${office.name} office.`
+      : "Choose an office to read its Google reviews.";
+    profiles.hidden = Boolean(profile);
+    reviewLink.hidden = !profile;
+    if (profile) reviewLink.href = reviews?.url ?? profile.href;
+    else reviewLink.removeAttribute("href");
+  
+    const hasScore = reviews?.rating != null && reviews?.count != null;
+    score.textContent = hasScore ? `${reviews.rating} out of 5 · ${reviews.count} Google reviews` : "";
+    score.hidden = !hasScore;
+  
+    grid.textContent = "";
+    for (const { text, author } of (reviews?.quotes ?? []).slice(0, 6)) {
+      const card = document.createElement("figure");
+      const quote = document.createElement("blockquote");
+      const credit = document.createElement("figcaption");
+      card.className = "review-card";
+      quote.textContent = text;
+      credit.textContent = author;
+      card.append(quote, credit);
+      grid.append(card);
+    }
+    grid.hidden = grid.childElementCount === 0;
+  }
 
   /* ---------- Apply office ---------- */
   var mapEl = document.getElementById("office-map");
@@ -1387,7 +1430,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     setText(".js-access-schedule-title", o ? o.name + " office and Morning Sick Call hours" : "Office and Morning Sick Call hours");
     setText(".js-access-saturday", !o ? "Lake Bluff and Lindenhurst only. Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m." :
       o.saturday ? "Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m." : "Vernon Hills is closed. Lake Bluff and Lindenhurst offer Morning Sick Call 8–9 a.m.");
-    setText(".js-review-office", o ? o.name + " office" : "Lake County offices");
+    renderGoogleReviews(o, key);
     $$(".js-at-office").forEach(function(el){
       var inDialog = !!el.closest("dialog");
       el.textContent = o ? (inDialog ? "to our " + o.name + " office" : "at our " + o.name + " office")
@@ -1410,7 +1453,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         mapEl.setAttribute("src", o.map);
         mapEl.setAttribute("title", "Map of the Lake Forest Pediatric Associates " + o.name + " office");
       }
-      document.getElementById("reviews-link").setAttribute("href", o.reviews);
     }
 
     var sat = document.getElementById("faq-sat");
