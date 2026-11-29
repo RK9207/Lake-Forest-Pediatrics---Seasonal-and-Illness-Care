@@ -386,28 +386,47 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 @media (max-width: 479px) { .anytime .btn-call, .route-foot .btn-call { width: 100%; } }
 
 /* ---------- Illness + testing ---------- */
-.care-grid{ display:grid; gap:40px; }
-@media (min-width:960px){ .care-grid{ grid-template-columns:5fr 7fr; gap:64px; } }
-.list-block + .list-block{ margin-top:32px; }
-.list-block h3{ margin-bottom:14px; font-size:1.3rem; }
-.tick-list{ list-style:none; display:grid; gap:10px; }
-.tick-list li{ display:flex; gap:10px; align-items:flex-start; }
-.tick-list .icon{ color:var(--green); margin-top:.22em; }
-.list-block .sub{ color:var(--ink-3); font-size:.95rem; margin:12px 0 0; }
-
-.tests{ border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; }
-.tests-intro{ background:var(--wash); padding:22px 24px; border-bottom:1px solid var(--line); }
-.tests-intro h3{ margin-bottom:8px; }
-.tests-intro p{ margin:0; color:var(--ink-2); }
-.test{ padding:20px 24px; border-bottom:1px solid var(--line); display:grid; gap:6px; }
-@media (min-width:640px){ .test{ grid-template-columns:200px 1fr; gap:6px 24px; } }
-.test:last-of-type{ border-bottom:0; }
-.test h4{ font-size:1.1rem; }
-.timing{ display:inline-block; margin-top:6px; font-size:.88rem; font-weight:600; color:var(--blue-dk); background:#e6f0fa; border-radius:999px; padding:2px 10px; }
-.test p{ margin:0; color:var(--ink-2); }
-.tests-foot{ padding:16px 24px; background:var(--wash); border-top:1px solid var(--line); font-size:.95rem; color:var(--ink-2); }
-.tests-foot p{ margin:0; }
-.tests-foot p + p{ margin-top:8px; }
+.care-grid {
+  display: grid;
+  grid-template-areas: "symptoms" "tests" "guidance";
+  gap: 24px;
+}
+@media (min-width: 960px) {
+  .care-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "symptoms tests" "guidance tests";
+    gap: 24px clamp(28px, 4vw, 56px);
+    align-items: start;
+  }
+}
+.care-symptoms { grid-area: symptoms; }
+.care-guidance { grid-area: guidance; padding-top: 18px; border-top: 1px solid var(--line); }
+.care-symptoms h3, .care-guidance h3 { margin-bottom: 10px; font-size: 1.25rem; }
+.care-symptoms ul, .care-guidance ul { display: grid; gap: 6px; margin: 0; padding-inline-start: 1.1em; }
+.care-symptoms li::marker, .care-guidance li::marker { color: var(--green); }
+.care-symptoms p, .care-guidance p { margin: 10px 0 0; color: var(--ink-2); font-size: .97rem; }
+.care-tests {
+  grid-area: tests;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.care-tests-intro, .care-tests-note { padding: 18px clamp(16px, 3vw, 26px); background: var(--wash); }
+.care-tests-intro h3 { margin-bottom: 6px; font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.care-tests p { margin: 0; color: var(--ink-2); }
+.care-tests dl { margin: 0; }
+.care-tests dl > div {
+  display: grid;
+  grid-template-columns: minmax(3.25rem, .7fr) minmax(0, 4fr);
+  gap: 8px 14px;
+  padding: 14px clamp(16px, 3vw, 26px);
+  border-top: 1px solid var(--line);
+}
+.care-tests dt { color: var(--green-dk); font-weight: 700; }
+.care-tests dd { margin: 0; color: var(--ink-2); }
+.care-tests-note { border-top: 1px solid var(--line); font-size: .9375rem; }
+.care-tests-note p + p { margin-top: 8px; }
 
 /* ---------- Team ---------- */
 .team{ background:var(--wash); }
@@ -800,66 +819,55 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 <section class="section" id="testing" aria-labelledby="testing-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="testing-title">What a sick visit can help with this season</h2>
-      <p>Colder months bring more flu, RSV, strep throat and other respiratory viruses. Young children’s immune systems are still developing, and school and daycare bring new exposures. A visit gives you an evaluation by a pediatric clinician and a plan for keeping your child comfortable while they recover.</p>
+      <h2 id="testing-title">What to expect at a pediatric sick visit</h2>
+      <p>A pediatric clinician will examine your child, explain what may be causing their symptoms, and talk through how to keep them comfortable at home and when to follow up.</p>
     </div>
 
     <div class="care-grid">
-      <div>
-        <div class="list-block">
-          <h3>Seasonal illnesses we see</h3>
-          <ul class="tick-list">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Colds and cold-like symptoms such as cough, congestion and runny nose</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Influenza (flu)</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>RSV (respiratory syncytial virus)</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Strep throat</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Other viral respiratory infections</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Mono and other seasonal viruses</span></li>
-          </ul>
-        </div>
+      <div class="care-symptoms">
+        <h3>Common reasons for a sick visit</h3>
+        <ul>
+          <li>Cough, congestion, or a runny nose</li>
+          <li>Fever, body aches, or fatigue</li>
+          <li>Sore throat or swollen glands</li>
+        </ul>
+        <p>We evaluate children for colds and other respiratory illnesses. For a common cold, the clinician can recommend ways to keep your child comfortable at home.</p>
+      </div>
 
-        <div class="list-block">
-          <h3>When to bring your child in</h3>
-          <ul class="tick-list">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Fever for more than 3 days, or any fever in a baby younger than 6 months</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A persistent or high fever, or flu-like body aches and fatigue</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A severe sore throat or trouble swallowing</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>An ongoing cough or breathing concerns</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Persistent vomiting or diarrhea, or poor fluid intake</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Rashes, or persistent stomach, ear or head pain</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Any unusual symptom lasting more than 3 days, or symptoms that aren’t improving</span></li>
-          </ul>
-          <p class="sub">For trouble breathing, extreme sleepiness or signs of dehydration, use the emergency guidance above.</p>
+      <div class="care-tests">
+        <div class="care-tests-intro">
+          <h3>On-site testing when it can help</h3>
+          <p>After the exam, your child’s clinician will decide whether a test can help guide care.</p>
+        </div>
+        <dl>
+          <div>
+            <dt>Flu</dt>
+            <dd>Checks for influenza A and B to help guide care. Some tests can check for flu and RSV from the same sample.</dd>
+          </div>
+          <div>
+            <dt>RSV</dt>
+            <dd>Helps identify RSV when symptoms look like a cold and gives the clinician more information to plan care.</dd>
+          </div>
+          <div>
+            <dt>Strep</dt>
+            <dd>Checks for group A strep so the clinician can decide whether treatment is needed. A negative rapid test may need a follow-up throat culture.</dd>
+          </div>
+        </dl>
+        <div class="care-tests-note">
+          <p><strong>Mono.</strong> The clinician may also recommend testing for mono when symptoms overlap with strep.</p>
+          <p><strong>Results.</strong> Timing depends on the test and whether a sample goes to an outside lab.</p>
         </div>
       </div>
 
-      <div class="tests">
-        <div class="tests-intro">
-          <h3>On-site testing, when it’s needed</h3>
-          <p>Your child’s clinician examines your child first and decides whether a test will help. When it will, rapid testing in the office can guide what to recommend next, without waiting for every sample to come back from an outside lab.</p>
-        </div>
-
-        <div class="test">
-          <div><h4>Rapid flu test</h4><span class="timing">Typically within a few hours</span></div>
-          <p>Checks for influenza A and B. Several flu tests can also identify RSV from the same sample, so one swab may answer both questions.</p>
-        </div>
-        <div class="test">
-          <div><h4>Rapid RSV test</h4><span class="timing">Typically within a few hours</span></div>
-          <p>RSV often looks like a common cold at first, with cough, low-grade fever, congestion and fussiness. Testing helps the clinician tell the difference and plan care.</p>
-        </div>
-        <div class="test">
-          <div><h4>Rapid strep test</h4><span class="timing">Results in a few minutes</span></div>
-          <p>Checks for group A strep, so treatment can be recommended during the visit instead of days later. If the rapid test is negative, a throat culture may be sent to a lab to confirm.</p>
-        </div>
-        <div class="test">
-          <div><h4>Mono test</h4></div>
-          <p>Strep and mono share symptoms like sore throat, fever and swollen glands, so the two are often tested together.</p>
-        </div>
-
-        <div class="tests-foot">
-          <p>There’s no test for the common cold. Your child’s clinician will examine them and explain how to keep them comfortable at home.</p>
-          <p>Timing depends on the test. Samples sent to an outside lab usually take a few days.</p>
-        </div>
+      <div class="care-guidance">
+        <h3>When to call about symptoms</h3>
+        <ul>
+          <li>A high fever, fever lasting more than 3 days, or any fever in a baby younger than 6 months</li>
+          <li>A severe sore throat, trouble swallowing, or an ongoing cough</li>
+          <li>Persistent vomiting or diarrhea, or poor fluid intake</li>
+          <li>Rashes, persistent stomach, ear, or head pain, or other symptoms that aren’t improving</li>
+        </ul>
+        <p>For trouble breathing, extreme sleepiness, or signs of dehydration, see the <a href="#er-title">emergency guidance</a>.</p>
       </div>
     </div>
   </div>
