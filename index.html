@@ -221,40 +221,18 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 
 /* ---------- Getting seen ---------- */
 .getting-seen{ background:var(--pale); }
-.ribbon{ background:#fff; border:1px solid var(--pale-line); border-radius:var(--r-lg); padding:24px 20px; margin-bottom:28px; }
-@media (min-width:700px){ .ribbon{ padding:28px 32px 24px; } }
-.ribbon-title{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 18px; margin-bottom:18px; }
-.ribbon-title h3{ font-size:1.25rem; }
-.ribbon-title span{ color:var(--ink-3); font-size:.95rem; }
-.ticks{ position:relative; height:22px; margin-left:212px; color:var(--ink-3); font-size:.85rem; }
-.ticks span{ position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; }
-.ticks span:first-child{ transform:none; }
-.ticks span:last-child{ transform:translateX(-100%); }
-.ribbon-rows{ list-style:none; display:grid; gap:10px; }
-.rib-row{ display:grid; grid-template-columns:200px 1fr; gap:12px; align-items:center; }
-.rib-label strong{ display:block; font-size:1rem; line-height:1.25; }
-.rib-note{ display:block; font-size:.88rem; color:var(--ink-3); line-height:1.3; }
-.bar{ display:flex; gap:3px; min-height:46px; }
-.seg{ flex-basis:0; min-width:0; border-radius:6px; padding:8px 10px; display:flex; flex-direction:column; justify-content:center; font-size:.92rem; line-height:1.2; }
-.seg-time{ font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.seg-what{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.seg.sick{ background:var(--green); color:#fff; }
-.seg.call{ background:var(--blue-tint); color:#0f3d69; }
-.seg.closed{ background:repeating-linear-gradient(135deg,#eef2f1 0 8px,#e2e9e7 8px 16px); color:#4a5b57; }
-.seg.phone{ background:var(--blue); color:#fff; }
-.legend{ list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:.95rem; color:var(--ink-2); }
-.legend li{ display:flex; align-items:center; gap:8px; }
-.sw{ width:18px; height:12px; border-radius:3px; flex:none; }
-.sw.sick{ background:var(--green); } .sw.call{ background:var(--blue-tint); border:1px solid #a9c9ea; }
-.sw.closed{ background:repeating-linear-gradient(135deg,#eef2f1 0 4px,#d4ddda 4px 8px); } .sw.phone{ background:var(--blue); }
-@media (max-width:699px){
-  .ticks, .legend{ display:none; }
-  .rib-row{ grid-template-columns:1fr; gap:6px; padding-bottom:10px; border-bottom:1px solid var(--line); }
-  .rib-row:last-child{ border-bottom:0; padding-bottom:0; }
-  .bar{ flex-direction:column; min-height:0; }
-  .seg{ flex:none !important; padding:9px 12px; }
-  .seg-what{ position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; font-weight:400; margin-top:2px; }
-}
+.getting-seen .section-head{ margin-bottom:20px; }
+.emergency-cue{ margin-bottom:20px; padding:10px 16px; border-inline-start:3px solid var(--plum); background:var(--plum-tint); color:var(--plum); }
+.emergency-cue p{ margin:0; }
+.emergency-cue a{ color:inherit; }
+.access-schedule{ margin-top:24px; padding:20px clamp(16px, 3vw, 30px); border:1px solid var(--pale-line); border-radius:var(--r-lg); background:#fff; }
+.access-schedule h3{ margin-bottom:8px; }
+.access-schedule dl{ margin:0; }
+.access-schedule dl > div{ display:grid; gap:3px 18px; padding-block:10px; }
+.access-schedule dl > div + div{ border-top:1px solid var(--line); }
+.access-schedule dt{ font-weight:700; }
+.access-schedule dd{ margin:0; color:var(--ink-2); }
+@media (min-width:700px){ .access-schedule dl > div{ grid-template-columns:13rem minmax(0, 1fr); } }
 
 .routes{ display:grid; gap:20px; }
 @media (min-width:860px){ .routes{ grid-template-columns:1fr 1fr; gap:24px; } }
@@ -614,32 +592,13 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 <section class="section getting-seen" id="getting-seen" aria-labelledby="seen-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="seen-title">How to get your sick child seen</h2>
-      <p>Come to Morning Sick Call without an appointment, or call to book a sick visit later in the day. Our phone line is answered around the clock if you’re not sure what your child needs.</p>
+      <h2 id="seen-title">How to get your child seen today</h2>
+      <p>Use Morning Sick Call during the check-in window or call to ask about a sick appointment. Same-day visits depend on availability.</p>
     </div>
 
-    <!-- Week-at-a-glance ribbon (rendered per office by JS; static markup = Lake County overview) -->
-    <div class="ribbon">
-      <div class="ribbon-title">
-        <h3 class="js-ribbon-title">Your week at a glance</h3>
-        <span>Office hours are 8 a.m.–5 p.m. weekdays</span>
-      </div>
-      <div class="ticks" aria-hidden="true">
-        <span style="left:0">8 a.m.</span><span style="left:11.1%">9 a.m.</span><span style="left:44.4%">12 p.m.</span><span style="left:100%">5 p.m.</span>
-      </div>
-      <ul class="ribbon-rows" id="ribbon-rows">
-        <li class="rib-row"><div class="rib-label"><strong>Monday–Friday</strong><span class="rib-note">All three offices</span></div><div class="bar"><span class="seg sick" style="flex-grow:1"><span class="seg-time">8–9 a.m.</span><span class="seg-what">Morning Sick Call, no appointment needed</span></span><span class="seg call" style="flex-grow:8"><span class="seg-time">9 a.m.–5 p.m.</span><span class="seg-what">Call to book a sick appointment</span></span></div></li>
-        <li class="rib-row"><div class="rib-label"><strong>Saturday</strong><span class="rib-note">Lake Bluff and Lindenhurst only</span></div><div class="bar"><span class="seg sick" style="flex-grow:1"><span class="seg-time">8–9 a.m.</span><span class="seg-what">Morning Sick Call, no appointment needed</span></span><span class="seg call" style="flex-grow:3"><span class="seg-time">9 a.m.–12 p.m.</span><span class="seg-what">Call to book a sick appointment</span></span><span class="seg closed" style="flex-grow:5"><span class="seg-time">Closed after 12 p.m.</span><span class="seg-what">Phone line still open</span></span></div></li>
-        <li class="rib-row"><div class="rib-label"><strong>Sunday and federal holidays</strong></div><div class="bar"><span class="seg closed" style="flex-grow:9"><span class="seg-time">Offices closed</span><span class="seg-what">Phone line still open</span></span></div></li>
-        <li class="rib-row"><div class="rib-label"><strong>Any time, day or night</strong></div><div class="bar"><span class="seg phone" style="flex-grow:9"><span class="seg-time">24/7 phone guidance</span><span class="seg-what">Medical professionals on call</span></span></div></li>
-      </ul>
-      <ul class="legend" aria-hidden="true">
-        <li><span class="sw sick"></span>Morning Sick Call, no appointment</li>
-        <li><span class="sw call"></span>Call to book a sick appointment</li>
-        <li><span class="sw closed"></span>Office closed</li>
-        <li><span class="sw phone"></span>Phone guidance, 24/7</li>
-      </ul>
-    </div>
+    <aside class="emergency-cue" aria-label="Emergency care">
+      <p><strong>In an emergency, <a href="tel:911">call 911</a> or go to the nearest emergency room.</strong></p>
+    </aside>
 
     <div class="routes">
       <!-- Route A: Morning Sick Call. Current site: "register on the website from the parking lot" (S6–S9); staff monitor and call back (S16 snippet).
@@ -647,25 +606,24 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       <article class="route route--sick" aria-labelledby="route-sick-title">
         <span class="route-when"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>8–9 a.m. · No appointment needed</span>
         <h3 id="route-sick-title">Morning Sick Call</h3>
-        <p>A morning check-in window for sick children, 8–9 a.m. <span class="js-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>. You check in from the parking lot, so you know exactly where to go and what to do.</p>
+        <p><span class="js-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>. Check in from your office’s parking lot.</p>
         <ol class="steps">
-          <li><span>Arrive at <span class="js-office-lot">your office’s</span> parking lot between 8 and 9 a.m.</span></li>
-          <li><span>On your phone, go to lakeforestpediatrics.com, tap <strong>Morning Sick Call</strong> and complete the short check-in.</span></li>
+          <li><span>Arrive at <span class="js-office-lot">your office’s</span> parking lot during the check-in window.</span></li>
+          <li><span>On your phone, go to <a href="https://lakeforestpediatrics.com/">lakeforestpediatrics.com</a> and tap <strong>Morning Sick Call</strong> to check in.</span></li>
           <li><span>The team reviews check-ins as they come in and will call you.</span></li>
         </ol>
-        <!-- TERTIARY LINK (needs client approval + eligibility confirmation):
-             <a class="text-link" href="https://lakeforestpediatrics.com/morning-sick-calls/">Checking in for Morning Sick Call? Start here</a> -->
+        <p class="route-note">If your child is new to the practice, call first to ask about eligibility.</p>
       </article>
 
       <!-- Route B: call to book -->
       <article class="route route--call" aria-labelledby="route-call-title">
-        <span class="route-when"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>After 9 a.m. · By phone</span>
+        <span class="route-when"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>By appointment · Call to book</span>
         <h3 id="route-call-title">Call for a sick appointment</h3>
-        <p>After Morning Sick Call, call to book a sick visit. Same-day sick appointments are offered when available, and the pediatricians and nurse practitioners keep time for sick visits in their schedules every day.</p>
-        <p>Describe your child’s symptoms when you call. It helps the team gauge how urgent things are and prepare for the visit.</p>
+        <p>Call to ask about a sick visit. Same-day appointments are available when the schedule allows.</p>
+        <p>Tell us about your child’s symptoms so the team can assess how soon they need care.</p>
         <div class="route-foot">
           <a class="btn btn-call js-tel" href="tel:+18472951220"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us <span class="js-phone">(847) 295-1220</span></a>
-          <p class="route-note">Already have a patient portal account? You can also self-schedule a sick appointment online. Online slots are limited and not every same-day opening appears there, so call if you don’t see a time. <a href="https://29161-1.portal.athenahealth.com/" rel="noopener">Open the patient portal</a></p>
+          <p class="route-note">Already have a portal account? You can book available sick visits there. Call if you don’t see a time. <a href="https://29161-1.portal.athenahealth.com/" rel="noopener">Open the patient portal</a></p>
         </div>
       </article>
     </div>
@@ -674,7 +632,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     <aside class="emergency" aria-labelledby="er-title">
       <div class="emergency-head" id="er-title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>In an emergency, don’t wait for a sick visit</div>
       <div class="emergency-body">
-        <p>Call 911 or go to the nearest emergency room if your child has:</p>
+        <p><a href="tel:911">Call 911</a> or go to the nearest emergency room if your child has:</p>
         <ul class="emergency-list">
           <li>Difficulty breathing (not just noisy or congested breathing)</li>
           <li>Extreme lethargy or trouble staying awake</li>
@@ -687,6 +645,24 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         <p class="fine">Morning Sick Call and office sick visits are for illnesses and injuries that are not emergencies.</p>
       </div>
     </aside>
+
+    <div class="access-schedule">
+      <h3 class="js-access-schedule-title">Office and Morning Sick Call hours</h3>
+      <dl>
+        <div>
+          <dt>Monday–Friday</dt>
+          <dd>Office hours 8 a.m.–5 p.m. Morning Sick Call 8–9 a.m.</dd>
+        </div>
+        <div>
+          <dt>Saturday</dt>
+          <dd class="js-access-saturday">Lake Bluff and Lindenhurst only. Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m.</dd>
+        </div>
+        <div>
+          <dt>Sunday and federal holidays</dt>
+          <dd>Offices closed. The phone line stays open.</dd>
+        </div>
+      </dl>
+    </div>
 
     <!-- 24/7 phone + symptom checker -->
     <div class="anytime">
@@ -1129,36 +1105,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function setText(sel, txt){ $$(sel).forEach(function(el){ el.textContent = txt; }); }
 
-  /* ---------- Week-at-a-glance ribbon ---------- */
-  var SICK = { h:1, cls:"sick", time:"8–9 a.m.", what:"Morning Sick Call, no appointment needed" };
-  function seg(s){
-    return '<span class="seg ' + s.cls + '" style="flex-grow:' + s.h + '"><span class="seg-time">' + s.time +
-           '</span><span class="seg-what">' + s.what + '</span></span>';
-  }
-  function row(label, note, segs){
-    return '<li class="rib-row"><div class="rib-label"><strong>' + label + '</strong>' +
-           (note ? '<span class="rib-note">' + note + '</span>' : '') +
-           '</div><div class="bar">' + segs.map(seg).join("") + '</div></li>';
-  }
-  function renderRibbon(o){
-    var satOpen = [SICK,
-      { h:3, cls:"call", time:"9 a.m.–12 p.m.", what:"Call to book a sick appointment" },
-      { h:5, cls:"closed", time:"Closed after 12 p.m.", what:"Phone line still open" }];
-    var rows = [];
-    rows.push(row("Monday–Friday", o ? "" : "All three offices",
-      [SICK, { h:8, cls:"call", time:"9 a.m.–5 p.m.", what:"Call to book a sick appointment" }]));
-    if (!o) rows.push(row("Saturday", "Lake Bluff and Lindenhurst only", satOpen));
-    else if (o.saturday) rows.push(row("Saturday", "", satOpen));
-    else rows.push(row("Saturday", "Saturday sick call is at Lake Bluff and Lindenhurst",
-      [{ h:9, cls:"closed", time:"Office closed", what:"Phone line still open" }]));
-    rows.push(row("Sunday and federal holidays", "",
-      [{ h:9, cls:"closed", time:o ? "Office closed" : "Offices closed", what:"Phone line still open" }]));
-    rows.push(row("Any time, day or night", "",
-      [{ h:9, cls:"phone", time:"24/7 phone guidance", what:"Medical professionals on call" }]));
-    var list = document.getElementById("ribbon-rows");
-    if (list) list.innerHTML = rows.join("");
-  }
-
   /* ---------- Apply office ---------- */
   var mapEl = document.getElementById("office-map");
 
@@ -1177,7 +1123,9 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     setText(".js-office-label-short", o ? "the " + o.name : "your");
     setText(".js-sick-days", o ? o.sickDays + " at the " + o.name + " office" : OVERVIEW_DAYS);
     setText(".js-office-lot", o ? "the " + o.name + " office" : "your office’s");
-    setText(".js-ribbon-title", o ? "The " + o.name + " office week at a glance" : "Your week at a glance");
+    setText(".js-access-schedule-title", o ? o.name + " office and Morning Sick Call hours" : "Office and Morning Sick Call hours");
+    setText(".js-access-saturday", !o ? "Lake Bluff and Lindenhurst only. Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m." :
+      o.saturday ? "Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m." : "Vernon Hills is closed. Lake Bluff and Lindenhurst offer Morning Sick Call 8–9 a.m.");
     setText(".js-review-office", o ? o.name + " office" : "Lake County offices");
     $$(".js-at-office").forEach(function(el){
       var inDialog = !!el.closest("dialog");
@@ -1187,7 +1135,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     document.title = (o ? "Pediatric Sick Visits in " + o.name + ", IL" : "Pediatric Sick Visits in Lake County, IL") +
                      " | Lake Forest Pediatric Associates";
 
-    renderRibbon(o);
 
     if (o){
       document.getElementById("office-name").textContent = o.name + " office";
