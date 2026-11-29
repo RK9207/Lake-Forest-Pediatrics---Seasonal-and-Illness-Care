@@ -492,7 +492,7 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .team { background: var(--wash); }
 .team-grid {
   display: grid;
-  grid-template-areas: "intro" "portrait" "roles";
+  grid-template-areas: "intro" "portrait" "roles" "support";
   gap: 22px;
 }
 .team-intro { grid-area: intro; }
@@ -527,8 +527,8 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 @media (min-width: 860px) {
   .team-grid {
     grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-    grid-template-areas: "portrait intro" "portrait roles";
-    grid-template-rows: auto 1fr;
+    grid-template-areas: "portrait intro" "portrait roles" "support support";
+    grid-template-rows: auto 1fr auto;
     align-items: start;
     gap: 12px clamp(36px, 5vw, 72px);
   }
@@ -539,6 +539,22 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
     gap: 10px 22px;
   }
   .team-roles dt { margin-bottom: 0; }
+}
+.team-support {
+  grid-area: support;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.team-support > div { padding: clamp(16px, 2.25vw, 24px); }
+.team-support > div + div { border-top: 1px solid var(--line); }
+.team-support h3 { margin: 0 0 6px; font-size: 1.0625rem; }
+.team-support p { margin: 0; color: var(--ink-2); }
+@media (min-width: 860px) {
+  .team-support { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+  .team-support > div + div { border-top: 0; border-inline-start: 1px solid var(--line); }
 }
 .text-link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; }
 
@@ -993,17 +1009,32 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     <dl class="team-roles">
       <div>
         <dt>Board-certified pediatricians</dt>
-        <dd>Doctors trained in children’s health evaluate symptoms and discuss care options with you.</dd>
+        <dd>Certified by the American Board of Pediatrics, they evaluate your child’s symptoms and discuss care options with you.</dd>
       </div>
       <div>
         <dt>Nurse practitioners</dt>
-        <dd>Evaluate and care for children during sick visits, drawing on advanced pediatric training.</dd>
+        <dd>With master’s-level or higher nursing degrees and advanced pediatric training, they evaluate and care for children during sick visits.</dd>
       </div>
       <div>
         <dt>RN patient educators</dt>
         <dd>Registered nurses trained in pediatric telephone medicine help you decide whether your child needs a visit.</dd>
       </div>
     </dl>
+
+    <div class="team-support">
+      <div>
+        <h3>21 providers across Lake County</h3>
+        <p>Our team includes 14 pediatricians and 7 nurse practitioners across our Lake Bluff, Lindenhurst, and Vernon Hills offices.</p>
+      </div>
+      <div>
+        <h3>Sick visits and phone guidance</h3>
+        <p>Our pediatricians and nurse practitioners set aside time for sick visits on days the offices are open. Same-day visits depend on availability. Medical professionals are on call 24/7.</p>
+      </div>
+      <div>
+        <h3>Hospital affiliations</h3>
+        <p>Physicians from our practice are on staff at Northwestern Medicine Catherine Gratz Griffin Lake Forest Hospital and Ann &amp; Robert H. Lurie Children’s Hospital of Chicago.</p>
+      </div>
+    </div>
   </div>
 </section>
 
