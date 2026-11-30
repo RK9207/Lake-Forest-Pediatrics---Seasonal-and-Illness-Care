@@ -792,12 +792,26 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 /* ---------- Footer ---------- */
 .site-footer {
   padding: clamp(30px, 4.5vw, 56px) 0 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--footer-divider);
+  --footer-divider: #62817a;
+  --footer-text: #dcebe6;
+  --footer-link: #bfebff;
+  background: #23443e;
+  color: var(--footer-text);
+}
+.site-footer a { color: var(--footer-link); }
+.site-footer a:hover { color: #fff; }
+.site-footer :focus-visible { outline-color: #fff; }
+.footer-grid { display: grid; gap: 16px; }
+.footer-brand > a {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
   background: #fff;
 }
-.footer-grid { display: grid; gap: 16px; }
-.footer-brand img { height: 46px; width: auto; margin-bottom: 12px; }
-.footer-brand p { margin: 0 0 8px; color: var(--ink-2); font-size: 1rem; }
+.footer-brand img { height: 46px; width: auto; }
+.footer-brand p { margin: 0 0 8px; color: var(--footer-text); font-size: 1rem; }
 .footer-brand p:last-child { margin-bottom: 0; }
 .footer-brand a[href^="tel:"] { font-weight: 700; }
 .footer-offices { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -810,7 +824,7 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   font-size: 1.05rem;
 }
 .footer-office-link { display: inline-flex; align-items: center; min-height: 36px; }
-.footer-office address, .footer-office p { margin: 0 0 4px; color: var(--ink-2); font-size: .97rem; line-height: 1.45; }
+.footer-office address, .footer-office p { margin: 0 0 4px; color: var(--footer-text); font-size: .97rem; line-height: 1.45; }
 .footer-office address { font-style: normal; }
 .footer-selected {
   padding: 2px 8px;
@@ -828,8 +842,8 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   gap: 6px 24px;
   margin-top: clamp(14px, 4vw, 40px);
   padding-top: 12px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-3);
+  border-top: 1px solid var(--footer-divider);
+  color: var(--footer-text);
   font-size: .9375rem;
 }
 .footer-bottom p { margin: 0; }
@@ -837,7 +851,7 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 639px) {
   .footer-office { padding: 2px 0 10px; }
-  .footer-office + .footer-office { border-top: 1px solid var(--line); }
+  .footer-office + .footer-office { border-top: 1px solid var(--footer-divider); }
   .footer-office-link { min-height: 44px; }
 }
 @media (min-width: 640px) {
