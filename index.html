@@ -1834,6 +1834,12 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   dialog.addEventListener("close", onClosed);
   dialog.addEventListener("click", function(e){ if (e.target === dialog) closeDialog(); });
 
+  if (document.readyState === "complete") {
+    loadAppointmentForm();
+  } else {
+    window.addEventListener("load", loadAppointmentForm, { once: true });
+  }
+
   /* ---------- Footer year ---------- */
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
