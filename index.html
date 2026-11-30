@@ -623,7 +623,7 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .map-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
 .office-map-panel { position: relative; }
 .office-map-panel > [hidden] { display: none !important; }
-.lake-bluff-oap {
+.office-oap {
   position: absolute;
   inset: 0 0 auto;
   visibility: hidden;
@@ -631,10 +631,10 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.lake-bluff-oap.is-ready { position: relative; visibility: visible; }
-.lake-bluff-oap.is-ready:not([hidden]) ~ .office-map-directions { display: none; }
-#location-lake-bluff-map { width: 100%; height: 350px; }
-.lake-bluff-map-card {
+.office-oap.is-ready { position: relative; visibility: visible; }
+.office-oap.is-ready:not([hidden]) ~ .office-map-directions { display: none; }
+.office-oap-canvas { width: 100%; height: 350px; }
+.office-oap-card {
   position: absolute;
   top: 12px;
   left: 12px;
@@ -644,8 +644,8 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   background: #fff;
   box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
 }
-.lake-bluff-map-card address { margin: 0 0 4px; font-size: 15px; font-style: normal; line-height: 1.5; }
-.lake-bluff-map-card a {
+.office-oap-card address { margin: 0 0 4px; font-size: 15px; font-style: normal; line-height: 1.5; }
+.office-oap-card a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -653,11 +653,11 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   font-size: 15px;
   font-weight: 600;
 }
-.lake-bluff-oap .maplibregl-popup-content { padding: 10px 28px 10px 14px; font-size: 14px; line-height: 1.4; }
-.lake-bluff-oap .maplibregl-popup-close-button { padding: 4px 8px; color: #000; font-size: 18px; }
+.office-oap .maplibregl-popup-content { padding: 10px 28px 10px 14px; font-size: 14px; line-height: 1.4; }
+.office-oap .maplibregl-popup-close-button { padding: 4px 8px; color: #000; font-size: 18px; }
 @media (max-width: 600px) {
-  .lake-bluff-map-card { inset: 8px 8px auto; padding: 10px 12px; }
-  .lake-bluff-map-card address, .lake-bluff-map-card a { font-size: 14px; }
+  .office-oap-card { inset: 8px 8px auto; padding: 10px 12px; }
+  .office-oap-card address, .office-oap-card a { font-size: 14px; }
 }
 .directions{ margin-top:16px; }
 .btn-directions{ background:var(--blue); color:#fff; }
@@ -1153,12 +1153,20 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         <p style="margin:14px 0 0;font-size:.95rem;color:var(--ink-3)">All offices are closed on federal holidays. Phone guidance is available 24/7.</p>
       </div>
       <div class="office-map-panel">
-        <div class="lake-bluff-oap" hidden>
-          <div id="location-lake-bluff-map" role="region" aria-label="Interactive map of the Lake Bluff office"></div>
-          <div class="lake-bluff-map-card">
+        <div class="office-oap" data-oap-office="lake-bluff" hidden>
+          <div id="location-lake-bluff-map" class="office-oap-canvas" data-center="-87.86815421958298,42.269691693011126" data-label="Lake Forest Pediatric Associates, Lake Bluff, IL" role="region" aria-label="Interactive map of the Lake Bluff office"></div>
+          <div class="office-oap-card">
             <address><strong>Lake Forest Pediatric Associates</strong><br>917 Sherwood Dr.<br>Lake Bluff, IL 60044</address>
             <a href="https://maps.google.com/maps/dir//Lake+Forest+Pediatric+Associates+917+Sherwood+Dr+Lake+Bluff,+IL+60044/@42.269521,-87.868519,17z/data=!4m5!4m4!1m0!1m2!1m1!1s0x880f94c43d89e12f:0xdc8fe831f18bcf34"
                aria-label="Get directions to the Lake Bluff office on Google Maps" target="_blank" rel="noopener">Directions</a>
+          </div>
+        </div>
+        <div class="office-oap" data-oap-office="lindenhurst" hidden>
+          <div id="location-lindenhurst-map" class="office-oap-canvas" data-center="-88.02072266268455,42.39773842276978" data-label="Lake Forest Pediatric Associates, Lindenhurst, IL" role="region" aria-label="Interactive map of the Lindenhurst office"></div>
+          <div class="office-oap-card">
+            <address><strong>Lake Forest Pediatric Associates</strong><br>2592 Grand Avenue<br>Lindenhurst, IL 60046</address>
+            <a href="https://maps.google.com/maps/dir//Lake+Forest+Pediatric+Associates+2592+Grand+Avenue+Lindenhurst,+IL+60046/@42.397576,-88.019918,17z/data=!4m5!4m4!1m0!1m2!1m1!1s0x880f856797070b55:0x9cb3d9e4f46034f8"
+               aria-label="Get directions to the Lindenhurst office on Google Maps" target="_blank" rel="noopener">Directions</a>
           </div>
         </div>
         <div class="map-frame">
@@ -1371,8 +1379,8 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 
   /* ---------- Office data ----------
      phone: replace with each office's tracking number when supplied.
-     map: Lake Bluff uses OAP with the brief's pb= embed as a fallback. Lindenhurst and Vernon Hills use
-          address-query placeholders; replace with pb= place embeds (never edit pb strings).
+     map: Lake Bluff and Lindenhurst use OAP with Google Maps fallbacks. Vernon Hills uses its
+          existing address-query Google Maps embed.
      Add office.googleReviews from verified Google data when approved.
      Shape: { url, rating, count, quotes: [{ text, author }] }. */
   var MAIN = { display: "(847) 295-1220", tel: "+18472951220" };
@@ -1455,22 +1463,27 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     grid.hidden = grid.childElementCount === 0;
   }
 
-  /* ---------- Lake Bluff OAP map ---------- */
-  let lakeBluffMap;
-  let lakeBluffMapAssets;
+  /* ---------- Office OAP maps ---------- */
+  const officeOapMaps = new WeakMap();
+  let officeOapAssets;
 
-  function renderLakeBluffMap(active, fallback) {
-    const canvas = document.getElementById("location-lake-bluff-map");
-    const frame = canvas.parentElement;
-    frame.hidden = !active;
-    fallback.hidden = active && frame.classList.contains("is-ready");
-    if (!active) return;
-    if (lakeBluffMap) {
-      lakeBluffMap.resize();
+  function renderOfficeOapMap(key, fallback) {
+    const frames = fallback.parentElement.querySelectorAll("[data-oap-office]");
+    let frame;
+    for (const candidate of frames) {
+      candidate.hidden = candidate.dataset.oapOffice !== key;
+      if (!candidate.hidden) frame = candidate;
+    }
+    fallback.hidden = Boolean(frame?.classList.contains("is-ready"));
+    if (!frame) return;
+
+    const existingMap = officeOapMaps.get(frame);
+    if (existingMap) {
+      existingMap.resize();
       return;
     }
 
-    if (!lakeBluffMapAssets) {
+    if (!officeOapAssets) {
       const mapLibre = "https://unpkg.com/maplibre-gl@4/dist/";
       const stylesheet = document.createElement("link");
       stylesheet.rel = "stylesheet";
@@ -1480,35 +1493,37 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         script.src = url;
         return script;
       });
-      lakeBluffMapAssets = Promise.all([stylesheet, ...scripts].map((asset) => new Promise((resolve, reject) => {
+      officeOapAssets = Promise.all([stylesheet, ...scripts].map((asset) => new Promise((resolve, reject) => {
         asset.addEventListener("load", resolve, { once: true });
         asset.addEventListener("error", reject, { once: true });
         document.head.append(asset);
-      })));
+      }))).then(() => {
+        window.OapMaps.init({ proxyUrl: "https://oap-prod-maps-proxy-rakvtqapla-ue.a.run.app" });
+      });
     }
 
-    lakeBluffMapAssets.then(() => {
-      if (frame.hidden || lakeBluffMap) return;
+    officeOapAssets.then(() => {
+      if (frame.hidden || officeOapMaps.has(frame)) return;
       const { OapMaps, maplibregl } = window;
-      const center = [-87.86815421958298, 42.269691693011126];
-      OapMaps.init({ proxyUrl: "https://oap-prod-maps-proxy-rakvtqapla-ue.a.run.app" });
+      const canvas = frame.querySelector(".office-oap-canvas");
+      const center = canvas.dataset.center.split(",").map(Number);
       const map = new maplibregl.Map({
         ...OapMaps.mapOptions(canvas.id),
         center,
         zoom: 13,
         cooperativeGestures: true,
       });
-      lakeBluffMap = map;
+      officeOapMaps.set(frame, map);
       map.addControl(new maplibregl.NavigationControl(), "bottom-right");
       new maplibregl.Marker({ color: "#EA4335" })
         .setLngLat(center)
-        .setPopup(new maplibregl.Popup({ offset: 25 }).setText("Lake Forest Pediatric Associates, Lake Bluff, IL"))
+        .setPopup(new maplibregl.Popup({ offset: 25 }).setText(canvas.dataset.label))
         .addTo(map);
       OapMaps.initTracking(map);
 
       const loadTimeout = setTimeout(() => {
         map.remove();
-        lakeBluffMap = undefined;
+        officeOapMaps.delete(frame);
       }, 15000);
       map.once("load", () => {
         clearTimeout(loadTimeout);
@@ -1520,8 +1535,8 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       });
     }).catch(() => {
       // Keep the existing map and directions visible if OAP cannot start.
-      lakeBluffMap?.remove();
-      lakeBluffMap = undefined;
+      officeOapMaps.get(frame)?.remove();
+      officeOapMaps.delete(frame);
     });
   }
 
@@ -1571,7 +1586,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       }
     }
 
-    if (mapEl) renderLakeBluffMap(key === "lake-bluff", mapEl.parentElement);
+    if (mapEl) renderOfficeOapMap(key, mapEl.parentElement);
 
     var sat = document.getElementById("faq-sat");
     if (sat){
