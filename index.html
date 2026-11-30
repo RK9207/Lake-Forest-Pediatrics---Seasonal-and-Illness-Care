@@ -691,19 +691,56 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .all-offices .btn{ min-height:44px; padding:.5rem 1rem; font-size:1rem; }
 
 /* ---------- FAQ ---------- */
-.faq-wrap{ max-width:800px; }
-.faq-list{ border-top:1px solid var(--line); }
-.faq-item{ border-bottom:1px solid var(--line); }
-.faq-item summary{
-  list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:18px;
-  padding:18px 4px; font-weight:700; font-size:1.125rem; line-height:1.35;
+.faq-wrap { max-width: 920px; }
+#faq-title { margin-bottom: clamp(24px, 4vw, 36px); }
+.faq-group + .faq-group { margin-top: clamp(24px, 4vw, 34px); }
+.faq-group h3 {
+  margin: 0 0 10px;
+  color: var(--green-dk);
+  font-size: 1.1875rem;
 }
-.faq-item summary::-webkit-details-marker{ display:none; }
-.faq-item summary:hover{ color:var(--green-dk); }
-.faq-toggle{ width:30px; height:30px; flex:none; border-radius:50%; border:1.5px solid var(--line); display:grid; place-items:center; color:var(--green); transition:transform .2s ease; }
-.faq-item[open] .faq-toggle{ transform:rotate(45deg); }
-.faq-body{ padding:0 4px 20px; color:var(--ink-2); max-width:68ch; }
-.faq-body p:last-child{ margin-bottom:0; }
+.faq-list { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+.faq-item + .faq-item { border-top: 1px solid var(--line); }
+.faq-item[open] { background: var(--wash); }
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 13px clamp(14px, 2.5vw, 24px);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--green-dk); }
+.faq-item summary:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
+.faq-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--green-dk);
+  background: #fff;
+}
+.faq-toggle::before, .faq-toggle::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 11px;
+  height: 2px;
+  background: currentColor;
+}
+.faq-toggle::after { transform: rotate(90deg); }
+.faq-item[open] .faq-toggle::after { display: none; }
+.faq-body { padding: 0 clamp(14px, 2.5vw, 24px) 18px; color: var(--ink-2); }
+.faq-body p { max-width: 72ch; margin: 0; }
+.faq-body p + p { margin-top: 12px; }
 
 /* ---------- Final CTA ---------- */
 .final{ background:var(--ink); color:#fff; padding:64px 0; }
@@ -1244,70 +1281,75 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 <!-- ================= 6. FAQ ================= -->
 <section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-wrap">
-    <div class="section-head">
-      <h2 id="faq-title">Questions parents ask before a sick visit</h2>
+    <h2 class="h2" id="faq-title">Questions parents ask before a sick visit</h2>
+    <div class="faq-group">
+      <h3 id="faq-getting-a-visit">Getting a sick visit</h3>
+      <div class="faq-list" role="group" aria-labelledby="faq-getting-a-visit">
+        <details class="faq-item">
+          <summary>Do I need an appointment for a sick visit?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p><strong>Morning Sick Call.</strong> Check in from the office parking lot from 8–9 a.m. without an appointment. Morning Sick Call is available <span class="js-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>.</p>
+            <p><strong>Scheduled sick visits.</strong> After 9 a.m., call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a> for a sick appointment. Same-day visits depend on availability.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How does Morning Sick Call check-in work?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p>Arrive at the office parking lot between 8 and 9 a.m. On your phone, go to lakeforestpediatrics.com, tap Morning Sick Call and complete the short check-in. The team reviews check-ins as they come in and will call you.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Is Morning Sick Call available on Saturday?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body" id="faq-sat">
+            <p>Yes, at the Lake Bluff and Lindenhurst offices, from 8 to 9 a.m. Both offices are open Saturdays from 8 a.m. to 12 p.m. The Vernon Hills office is closed on weekends.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What if my child gets sick at night, on a Sunday or on a holiday?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p>Call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a>. Medical professionals are on call 24 hours a day, 365 days a year, and can help you decide what to do next. The offices are closed on Sundays and federal holidays.</p>
+            <p>If your child has emergency symptoms, call <a href="tel:911">911</a> or go to the nearest emergency room.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I schedule a sick visit online?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p>If you have a patient portal account, you can book an available sick visit by choosing your child, office, and provider. <a href="https://lakeforestpediatrics.com/services/online-scheduling-for-sick-appointments/">See how to schedule in the patient portal</a>.</p>
+            <p><strong>Request Appointment</strong> on this page sends a request to the practice. Online slots are limited. If you need a visit today or can’t find a time in the portal, call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a>.</p>
+          </div>
+        </details>
+      </div>
     </div>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>Do I need an appointment for a sick visit?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">
-          <p>Not for Morning Sick Call. Between 8 and 9 a.m. (<span class="js-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>), you can check in from the office parking lot without an appointment.</p>
-          <p>After 9 a.m., call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a> to book a sick appointment. Same-day appointments are offered when available.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>How does Morning Sick Call check-in work?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">
-          <p>Arrive at the office parking lot between 8 and 9 a.m. On your phone, go to lakeforestpediatrics.com, tap Morning Sick Call and complete the short check-in. The team reviews check-ins as they come in and will call you.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Is Morning Sick Call available on Saturday?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body" id="faq-sat">
-          <p>Yes, at the Lake Bluff and Lindenhurst offices, from 8 to 9 a.m. Both offices are open Saturdays from 8 a.m. to 12 p.m. The Vernon Hills office is closed on weekends.</p>
-        </div>
-      </details>
-      <!-- Sunday: brief mentions "Sunday drop-ins 8–9 a.m." but current location pages show all offices closed Sundays. Update only if the client confirms a change. -->
-      <details class="faq-item">
-        <summary>What if my child gets sick at night, on a Sunday or on a holiday?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">
-          <p>Call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a>. Medical professionals are on call 24 hours a day, 365 days a year, and can help you decide what to do next. The offices are closed on Sundays and federal holidays.</p>
-          <p>If your child has emergency symptoms, call 911 or go to the nearest emergency room.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can you test for flu, RSV or strep, and how fast are results?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">
-          <p>Yes, when your child’s clinician recommends it. The practice offers rapid flu, RSV and strep testing, as well as mono testing.</p>
-          <p>Rapid strep results take a few minutes. Rapid flu and RSV results typically come back within a few hours. Tests sent to an outside lab usually take a few days, and a negative rapid strep test may be followed by a throat culture.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I schedule a sick visit online?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">
-          <p>Families with a patient portal account can self-schedule sick appointments by choosing the child, office and provider. Online slots are limited and not every same-day opening appears online, so call if you don’t see a time that works.</p>
-          <p>You can also use Request Appointment on this page to send a request. For care today, calling is best.</p>
-        </div>
-      </details>
-      <!-- PENDING: new-patient eligibility for Morning Sick Call and sick visits. Replace with the confirmed answer. -->
-      <details class="faq-item">
-        <summary>Can my child be seen if we’re new to the practice?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">
-          <p>Please call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a> and the team will explain the options for your family. <span class="pending">Eligibility answer pending client confirmation</span></p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Do you take my insurance?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">
-          <p>Lake Forest Pediatric Associates publishes a list of in-network insurance plans on <a href="https://lakeforestpediatrics.com/" rel="noopener">its website</a>. To confirm your child’s coverage before a visit, call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a>.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Who will see my child?<span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">
-          <p>One of the practice’s board-certified pediatricians or nurse practitioners with advanced pediatric training. The team includes 14 pediatricians and 7 nurse practitioners across three offices. <a href="https://lakeforestpediatrics.com/about/providers/" rel="noopener">Meet the providers</a></p>
-        </div>
-      </details>
+    <div class="faq-group">
+      <h3 id="faq-before-the-visit">Before your visit</h3>
+      <div class="faq-list" role="group" aria-labelledby="faq-before-the-visit">
+        <!-- Confirm new-patient eligibility for each visit route before giving a definitive answer. -->
+        <details class="faq-item">
+          <summary>Can my child be seen if we’re new to the practice?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p>If your child is new to Lake Forest Pediatric Associates, call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a> before coming in. The team can explain whether Morning Sick Call or a scheduled sick visit is available for your child.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can you test for flu, RSV or strep, and how fast are results?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p>Yes, when your child’s clinician recommends it. The practice offers rapid flu, RSV and strep testing, as well as mono testing.</p>
+            <p>Rapid strep results take a few minutes. Rapid flu and RSV results typically come back within a few hours. Tests sent to an outside lab usually take a few days, and a negative rapid strep test may be followed by a throat culture.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Do you take my insurance?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p>Check <a href="https://lakeforestpediatrics.com/wp-content/uploads/2025/06/2025-in-network-plans.pdf">the practice’s published list of in-network insurance plans (PDF)</a>. Plan participation can change. Contact your insurance carrier before the visit to confirm coverage and benefits for your child’s specific plan.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Who will see my child?<span class="faq-toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p>One of the practice’s board-certified pediatricians or nurse practitioners with advanced pediatric training. The team includes 14 pediatricians and 7 nurse practitioners across three offices. <a href="https://lakeforestpediatrics.com/about/providers/" rel="noopener">Meet the providers</a></p>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 </section>
