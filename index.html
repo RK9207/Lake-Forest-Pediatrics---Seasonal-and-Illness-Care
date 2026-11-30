@@ -653,6 +653,7 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   font-size: 15px;
   font-weight: 600;
 }
+.office-oap .maplibregl-popup { z-index: 3; }
 .office-oap .maplibregl-popup-content { padding: 10px 28px 10px 14px; font-size: 14px; line-height: 1.4; }
 .office-oap .maplibregl-popup-close-button { padding: 4px 8px; color: #000; font-size: 18px; }
 @media (max-width: 600px) {
@@ -1169,6 +1170,14 @@ body[data-mode="office"] .only-overview{ display:none !important; }
                aria-label="Get directions to the Lindenhurst office on Google Maps" target="_blank" rel="noopener">Directions</a>
           </div>
         </div>
+        <div class="office-oap" data-oap-office="vernon-hills" hidden>
+          <div id="location-vernon-hills-map" class="office-oap-canvas" data-center="-87.94938674417895,42.237454307170445" data-label="Lake Forest Pediatric Associates, Vernon Hills, IL" role="region" aria-label="Interactive map of the Vernon Hills office"></div>
+          <div class="office-oap-card">
+            <address><strong>Lake Forest Pediatric Associates</strong><br>565 Lakeview Pkwy, Suite 105<br>Vernon Hills, IL 60061</address>
+            <a href="https://maps.google.com/maps/dir//Lake+Forest+Pediatric+Associates+565+Lakeview+Pkwy+Suite+105+Vernon+Hills,+IL+60061/@42.2373153,-87.9493331,17z/data=!4m5!4m4!1m0!1m2!1m1!1s0x880f97b4160c8f65:0xa27b4945fee77237"
+               aria-label="Get directions to the Vernon Hills office on Google Maps" target="_blank" rel="noopener">Directions</a>
+          </div>
+        </div>
         <div class="map-frame">
           <iframe id="office-map" title="Map of the Lake Forest Pediatric Associates office" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
@@ -1379,8 +1388,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 
   /* ---------- Office data ----------
      phone: replace with each office's tracking number when supplied.
-     map: Lake Bluff and Lindenhurst use OAP with Google Maps fallbacks. Vernon Hills uses its
-          existing address-query Google Maps embed.
+     map: All three offices use OAP with Google Maps fallbacks.
      Add office.googleReviews from verified Google data when approved.
      Shape: { url, rating, count, quotes: [{ text, author }] }. */
   var MAIN = { display: "(847) 295-1220", tel: "+18472951220" };
