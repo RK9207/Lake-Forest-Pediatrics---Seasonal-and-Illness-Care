@@ -9,41 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 
-<!--
-==========================================================================
-STEP 4A FIRST DRAFT · Seasonal and Illness Care · Lake Forest Pediatric Associates
---------------------------------------------------------------------------
-LOCATION SWITCHING
-  ?location=lake-bluff | lindenhurst | vernon-hills  (also accepts lakebluff,
-  lake_bluff, "Lake Bluff", etc.). Missing/unknown value = Lake County overview.
-  Static HTML below IS the overview state, so the page fails open without JS.
-  Office data lives in the OFFICES object at the bottom of the file.
-
-PENDING / NEEDS CONFIRMATION (marked in the page with .pending or comments)
-  1. Google rating, review count, and approved Google review text per office (screenshots pending)
-  2. Location tracking numbers (all offices use (847) 295-1220 for now)
-  3. Exact ?location= values from the ads team
-  4. Per-office GHL forms (one shared form ID supplied; verify office routing)
-  5. Brief's "Sunday drop-ins 8–9 a.m." is NOT used: every current location page
-     says offices are closed Sundays. Published schedule used per PAGE_STRATEGY.
-  6. New-patient eligibility for Morning Sick Call / sick visits
-  7. Hospital name (Northwestern Lake Forest Hospital vs. Catherine Gratz Griffin
-     Lake Forest Hospital)
-  8. Emergency callout wording needs client approval before publication
-  9. Lindenhurst + Vernon Hills map embeds are address-query placeholders;
-     replace with Google "pb=" place embeds (do not edit pb strings)
- 10. Fonts: Source Sans 3 is provisional (site CSS could not be inspected)
-
-GHL CONVENTIONS APPLIED
-  - iframe id uses the formEmbed- prefix (not inline-) to avoid GHL autoscroll
-  - form_embed.js loaded exactly once
-  - overflow-x: clip (not hidden) on html/body so the sticky header works
-  - No entrance animations; content is visible by default
-  - Mobile sticky call bar uses white on brand green (4.70:1). The brief's
-    blue-on-green spec is 1.23:1 and fails WCAG; see DESIGN_SYSTEM.md
-==========================================================================
--->
-
 <style>
 :root{
   --green:#1a8362;
@@ -98,7 +63,6 @@ p{ margin:0 0 1em; }
 ul,ol{ margin:0; padding:0; }
 :focus-visible{ outline:3px solid var(--blue); outline-offset:3px; border-radius:4px; }
 .on-dark :focus-visible{ outline-color:#fff; }
-.sr-only{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; padding:0; margin:-1px; }
 .icon{ width:1.15em; height:1.15em; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
 .skip-link{ position:absolute; left:12px; top:-60px; z-index:200; background:var(--ink); color:#fff; padding:10px 16px; border-radius:var(--r-sm); text-decoration:none; font-weight:600; }
@@ -109,7 +73,6 @@ ul,ol{ margin:0; padding:0; }
 @media (min-width:1100px){ .wrap{ padding:0 44px; } }
 
 /* Draft marker for unverified values */
-.pending{ background:var(--plum-tint); color:var(--plum); border:1px dashed #b88aa0; border-radius:4px; padding:0 .3em; font-weight:600; white-space:nowrap; }
 
 /* ---------- Buttons ---------- */
 .btn{
@@ -177,7 +140,6 @@ ul,ol{ margin:0; padding:0; }
 .hero-access .office-chooser p{ margin:0 0 8px; }
 @media (max-width:420px){ .hero{ padding-block:26px; } .hero-lead{ font-size:1.0625rem; } }
 @media (max-width:639px){ .hero-access .chip{ padding-inline:9px; font-size:.9375rem; } }
-.stars{ color:#e0a800; letter-spacing:1px; }
 
 .office-chooser{ margin-top:22px; }
 .office-chooser p{ margin:0 0 10px; font-weight:600; }
@@ -186,15 +148,6 @@ ul,ol{ margin:0; padding:0; }
 .chip:hover{ background:#eef5fc; }
 .chip[aria-pressed="true"]{ background:var(--blue); color:#fff; }
 
-.img-ph{
-  margin:0; width:100%; border-radius:var(--r-lg);
-  background-color:#e9f7fc;
-  background-image:repeating-linear-gradient(135deg, rgba(27,103,178,.05) 0 14px, transparent 14px 28px);
-  border:2px dashed #9ccbdc; display:flex; align-items:center; justify-content:center; text-align:center;
-  color:#28506b; padding:24px;
-}
-.img-ph figcaption{ display:flex; flex-direction:column; gap:4px; font-size:.92rem; line-height:1.35; max-width:30ch; }
-.img-ph figcaption strong{ font-size:1rem; letter-spacing:.02em; }
 .hero-media{ display:none; }
 .hero-media img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); }
 @media (min-width:960px){
@@ -616,7 +569,8 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.office-oap.is-ready { position: relative; visibility: visible; }
+.office-oap:is(.is-loading, .is-ready) { position: relative; }
+.office-oap.is-ready { visibility: visible; }
 .office-oap.is-ready:not([hidden]) ~ .office-map-directions { display: none; }
 .office-oap-canvas { width: 100%; height: 350px; }
 @media (min-width: 960px) {
@@ -943,12 +897,8 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h14l2 5v5M3 12h18"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></symbol>
 </svg>
 
@@ -1318,7 +1268,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
           </div>
           <a class="btn office-oap-directions" href="https://maps.google.com/maps/dir//Lake+Forest+Pediatric+Associates+565+Lakeview+Pkwy+Suite+105+Vernon+Hills,+IL+60061/@42.2373153,-87.9493331,17z/data=!4m5!4m4!1m0!1m2!1m1!1s0x880f97b4160c8f65:0xa27b4945fee77237" aria-label="Get Directions to the Vernon Hills office" target="_blank" rel="noopener">Get Directions</a>
         </div>
-        <div class="map-frame">
+        <div class="map-frame" hidden>
           <iframe id="office-map" title="Map of the Lake Forest Pediatric Associates office" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <div class="directions office-map-directions">
@@ -1517,29 +1467,30 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   <div class="form-frame">
     <!-- GHL form embed (brief). Only change: id + data-layout-iframe-id use the formEmbed- prefix (GHL autoscroll fix).
          PENDING: per-office forms or a shared-form office field; verify office routing in a test submission. -->
-    <iframe
-        src="https://api.onspirepulse.com/widget/form/ryKCAkgu5Mxkk1rc1GJj"
-        style="width:100%;height:100%;border:none;border-radius:8px"
-        id="formEmbed-ryKCAkgu5Mxkk1rc1GJj"
-        data-layout="{'id':'INLINE'}"
-        data-trigger-type="alwaysShow"
-        data-trigger-value=""
-        data-activation-type="alwaysActivated"
-        data-activation-value=""
-        data-deactivation-type="neverDeactivate"
-        data-deactivation-value=""
-        data-form-name="Seasonal and Illness Care "
-        data-height="745"
-        data-layout-iframe-id="formEmbed-ryKCAkgu5Mxkk1rc1GJj"
-        data-form-id="ryKCAkgu5Mxkk1rc1GJj"
-        data-cookie-consent="true"
-        data-cookie-consent-provider="auto"
-        title="Seasonal and Illness Care "
-        >
-    </iframe>
+    <template id="appt-form-template">
+      <iframe
+          src="https://api.onspirepulse.com/widget/form/ryKCAkgu5Mxkk1rc1GJj"
+          style="width:100%;height:100%;border:none;border-radius:8px"
+          id="formEmbed-ryKCAkgu5Mxkk1rc1GJj"
+          data-layout="{'id':'INLINE'}"
+          data-trigger-type="alwaysShow"
+          data-trigger-value=""
+          data-activation-type="alwaysActivated"
+          data-activation-value=""
+          data-deactivation-type="neverDeactivate"
+          data-deactivation-value=""
+          data-form-name="Seasonal and Illness Care "
+          data-height="745"
+          data-layout-iframe-id="formEmbed-ryKCAkgu5Mxkk1rc1GJj"
+          data-form-id="ryKCAkgu5Mxkk1rc1GJj"
+          data-cookie-consent="true"
+          data-cookie-consent-provider="auto"
+          title="Seasonal and Illness Care "
+          >
+      </iframe>
+    </template>
   </div>
 </dialog>
-<script src="https://api.onspirepulse.com/js/form_embed.js"></script>
 
 <script>
 (function(){
@@ -1634,21 +1585,49 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   const officeOapMaps = new WeakMap();
   let officeOapAssets;
 
-  function renderOfficeOapMap(key, fallback) {
+  function renderOfficeOapMap(key, iframe, fallbackUrl) {
+    const fallback = iframe.closest(".map-frame") || iframe;
     const frames = fallback.parentElement.querySelectorAll("[data-oap-office]");
     let frame;
     for (const candidate of frames) {
       candidate.hidden = candidate.dataset.oapOffice !== key;
       if (!candidate.hidden) frame = candidate;
     }
-    fallback.hidden = Boolean(frame?.classList.contains("is-ready"));
-    if (!frame) return;
+    fallback.hidden = true;
 
-    const existingMap = officeOapMaps.get(frame);
-    if (existingMap) {
-      existingMap.resize();
+    function showFallback() {
+      if (!fallbackUrl || frame?.hidden) return;
+      if (iframe.getAttribute("src") !== fallbackUrl) iframe.src = fallbackUrl;
+      fallback.hidden = false;
+    }
+
+    if (!frame) {
+      showFallback();
       return;
     }
+
+    const existing = officeOapMaps.get(frame);
+    if (existing) {
+      if (existing.failed) showFallback();
+      else existing.map?.resize();
+      return;
+    }
+
+    const state = { map: null, failed: false };
+    officeOapMaps.set(frame, state);
+    frame.classList.add("is-loading");
+
+    function fail() {
+      if (state.failed) return;
+      state.failed = true;
+      clearTimeout(loadTimeout);
+      frame.classList.remove("is-loading");
+      state.map?.remove();
+      state.map = null;
+      showFallback();
+    }
+
+    const loadTimeout = setTimeout(fail, 15000);
 
     if (!officeOapAssets) {
       const mapLibre = "https://unpkg.com/maplibre-gl@4/dist/";
@@ -1670,7 +1649,14 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     }
 
     officeOapAssets.then(() => {
-      if (frame.hidden || officeOapMaps.has(frame)) return;
+      if (state.failed) return;
+      if (frame.hidden) {
+        clearTimeout(loadTimeout);
+        frame.classList.remove("is-loading");
+        officeOapMaps.delete(frame);
+        return;
+      }
+
       const { OapMaps, maplibregl } = window;
       const canvas = frame.querySelector(".office-oap-canvas");
       const center = canvas.dataset.center.split(",").map(Number);
@@ -1680,7 +1666,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         zoom: 13,
         cooperativeGestures: true,
       });
-      officeOapMaps.set(frame, map);
+      state.map = map;
       map.addControl(new maplibregl.NavigationControl(), "bottom-right");
       new maplibregl.Marker({ color: "#EA4335" })
         .setLngLat(center)
@@ -1688,23 +1674,12 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         .addTo(map);
       OapMaps.initTracking(map);
 
-      const loadTimeout = setTimeout(() => {
-        map.remove();
-        officeOapMaps.delete(frame);
-      }, 15000);
       map.once("load", () => {
         clearTimeout(loadTimeout);
-        frame.classList.add("is-ready");
-        if (!frame.hidden) {
-          fallback.hidden = true;
-          map.resize();
-        }
+        frame.classList.replace("is-loading", "is-ready");
+        if (!frame.hidden) map.resize();
       });
-    }).catch(() => {
-      // Keep the existing map and directions visible if OAP cannot start.
-      officeOapMaps.get(frame)?.remove();
-      officeOapMaps.delete(frame);
-    });
+    }).catch(fail);
   }
 
   /* ---------- Apply office ---------- */
@@ -1729,11 +1704,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     setText(".js-access-saturday", !o ? "Lake Bluff and Lindenhurst only. Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m." :
       o.saturday ? "Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m." : "Vernon Hills is closed. Lake Bluff and Lindenhurst offer Morning Sick Call 8–9 a.m.");
     renderGoogleReviews(o, key);
-    $$(".js-at-office").forEach(function(el){
-      var inDialog = !!el.closest("dialog");
-      el.textContent = o ? (inDialog ? "to our " + o.name + " office" : "at our " + o.name + " office")
-                         : (inDialog ? "to Lake Forest Pediatric Associates" : "at a Lake County office near you");
-    });
+    setText(".js-at-office", o ? "to our " + o.name + " office" : "to Lake Forest Pediatric Associates");
     document.title = (o ? "Pediatric Sick Visits in " + o.name + ", IL" : "Pediatric Sick Visits in Lake County, IL") +
                      " | Lake Forest Pediatric Associates";
 
@@ -1747,13 +1718,12 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         return "<tr><th scope=\"row\">" + h[0] + "</th><td>" + h[1] + "</td></tr>";
       }).join("");
       document.getElementById("directions-link").setAttribute("href", o.directions);
-      if (mapEl && mapEl.getAttribute("src") !== o.map){
-        mapEl.setAttribute("src", o.map);
+      if (mapEl){
         mapEl.setAttribute("title", "Map of the Lake Forest Pediatric Associates " + o.name + " office");
       }
     }
 
-    if (mapEl) renderOfficeOapMap(key, mapEl.parentElement);
+    if (mapEl) renderOfficeOapMap(key, mapEl, o?.map);
 
     var sat = document.getElementById("faq-sat");
     if (sat){
@@ -1802,6 +1772,16 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   var dialog = document.getElementById("appt-dialog");
   var lastTrigger = null;
 
+  function loadAppointmentForm(){
+    const template = document.getElementById("appt-form-template");
+    if (!template) return;
+    template.replaceWith(template.content);
+
+    const script = document.createElement("script");
+    script.src = "https://api.onspirepulse.com/js/form_embed.js";
+    document.body.append(script);
+  }
+
   function openDialog(trigger){
     lastTrigger = trigger || null;
     document.documentElement.classList.add("modal-open");
@@ -1809,6 +1789,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     else { dialog.setAttribute("open", ""); }
     var closeBtn = document.getElementById("appt-close");
     if (closeBtn) closeBtn.focus();
+    loadAppointmentForm();
   }
   function closeDialog(){
     if (typeof dialog.close === "function" && dialog.open){ dialog.close(); }
