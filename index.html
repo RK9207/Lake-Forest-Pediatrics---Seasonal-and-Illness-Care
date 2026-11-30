@@ -493,57 +493,53 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .team-grid {
   display: grid;
   grid-template-areas: "intro" "portrait" "roles" "support";
-  gap: 22px;
+  gap: clamp(20px, 3vw, 36px);
 }
 .team-intro { grid-area: intro; }
-.team-intro h2 { margin-bottom: 12px; text-wrap: balance; }
-.team-intro p { margin: 0 0 8px; text-wrap: pretty; color: var(--ink-2); font-size: 1.125rem; }
+.team-intro h2 { margin-bottom: 14px; letter-spacing: -.025em; text-wrap: balance; }
+.team-intro p { max-width: none; margin: 0 0 10px; text-wrap: pretty; color: var(--ink-2); font-size: 1.125rem; }
 .team-intro .text-link { min-height: 44px; }
 .team-portrait {
   grid-area: portrait;
-  width: min(100%, 640px);
+  width: min(100%, 660px);
   margin: 0;
-  overflow: hidden;
+  padding: clamp(5px, 1vw, 10px);
   border: 1px solid #cfe2df;
-  border-radius: 18px;
-  background: #e4f1ee;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(24 40 36 / 9%);
 }
-.team-portrait img { display: block; width: 100%; height: auto; }
-.team-roles { grid-area: roles; margin: 0; border-top: 1px solid var(--line); }
-.team-roles > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.team-roles dt { margin-bottom: 3px; font-size: 1.0625rem; font-weight: 700; }
-.team-roles dd { margin: 0; color: var(--ink-2); }
-@media (min-width: 860px) {
-  .team-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "portrait intro" "portrait roles" "support support";
-    grid-template-rows: auto 1fr auto;
-    align-items: start;
-    gap: 12px clamp(36px, 5vw, 72px);
-  }
-  .team-portrait { align-self: center; }
-  .team-roles > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: 10px 22px;
-  }
-  .team-roles dt { margin-bottom: 0; }
-}
-.team-support {
-  grid-area: support;
-  display: grid;
-  overflow: hidden;
+.team-portrait img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.team-roles { grid-area: roles; display: grid; gap: clamp(12px, 1.6vw, 20px); margin: 0; }
+.team-roles > div {
+  padding: clamp(16px, 2.25vw, 26px);
   border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
   border-radius: 14px;
   background: #fff;
 }
+.team-roles dt { margin: 0 0 7px; font-size: 1.125rem; font-weight: 700; }
+.team-roles dd { margin: 0; color: var(--ink-2); }
+.team-support {
+  grid-area: support;
+  display: grid;
+  border: 1px solid #cfe2df;
+  border-radius: 14px;
+  background: #e8f2ef;
+}
 .team-support > div { padding: clamp(16px, 2.25vw, 24px); }
-.team-support > div + div { border-top: 1px solid var(--line); }
+.team-support > div + div { border-top: 1px solid #cfe2df; }
 .team-support h3 { margin: 0 0 6px; font-size: 1.0625rem; }
 .team-support p { margin: 0; color: var(--ink-2); }
 @media (min-width: 860px) {
-  .team-support { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
-  .team-support > div + div { border-top: 0; border-inline-start: 1px solid var(--line); }
+  .team-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    grid-template-areas: "intro portrait" "roles roles" "support support";
+    align-items: center;
+    column-gap: clamp(32px, 5vw, 68px);
+  }
+  .team-roles, .team-support { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .team-support > div + div { border-top: 0; border-inline-start: 1px solid #cfe2df; }
 }
 .text-link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; }
 
