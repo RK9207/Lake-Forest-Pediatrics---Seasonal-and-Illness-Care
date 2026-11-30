@@ -109,13 +109,19 @@ ul,ol{ margin:0; padding:0; }
   .site-header .header-actions .btn{ padding-inline:10px; font-size:.9rem; }
 }
 .main-nav{ display:none; }
-.main-nav ul{ list-style:none; display:flex; gap:22px; }
-.main-nav a{ color:var(--ink); text-decoration:none; font-weight:600; font-size:1rem; padding:6px 0; border-bottom:2px solid transparent; }
+.main-nav ul{ list-style:none; display:flex; }
+.main-nav a{ display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; color:var(--ink); text-decoration:none; font-weight:600; font-size:1rem; padding:6px 0; border-bottom:2px solid transparent; }
 .main-nav a:hover{ color:var(--green-dk); border-bottom-color:var(--green); }
 .header-actions{ display:flex; align-items:center; gap:12px; flex:none; }
 .header-actions .btn{ min-height:46px; padding:.55rem 1.05rem; font-size:1rem; }
-@media (min-width:1180px){ .main-nav{ display:block; } }
-@media (min-width:1180px) and (max-width:1279px){ .main-nav ul{ gap:14px; } }
+@media (min-width:1280px){
+  .site-header .header-inner{ max-width:1376px; padding-inline:24px; gap:14px; }
+  .main-nav{ display:block; }
+  .main-nav ul{ gap:12px; }
+  .main-nav a{ font-size:.9375rem; }
+  .header-actions .btn{ padding-inline:12px; font-size:.9375rem; }
+}
+@media (min-width:1280px) and (max-width:1359px){ .main-nav a{ font-size:.875rem; } }
 @media (max-width:759px){
   .header-actions .hide-mobile{ display:none !important; }
   .header-actions .btn{ min-height:44px; padding:.5rem .95rem; font-size:.98rem; }
@@ -909,12 +915,12 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     </a>
     <nav class="main-nav" aria-label="On this page">
       <ul>
-        <li><a href="#getting-seen">Getting seen</a></li>
-        <li><a href="#testing">Testing</a></li>
-        <li><a href="#team">Our team</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#office">Location</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#getting-seen">Sick Visits</a></li>
+        <li><a href="#testing">On-Site Tests</a></li>
+        <li><a href="#team">Care Team</a></li>
+        <li><a href="#reviews">Google Reviews</a></li>
+        <li><a href="#office">Find an Office</a></li>
+        <li><a href="#faq">Visit FAQs</a></li>
       </ul>
     </nav>
     <div class="header-actions">
