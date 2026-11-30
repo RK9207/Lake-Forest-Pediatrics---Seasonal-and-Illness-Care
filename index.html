@@ -754,12 +754,40 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 }
 
 /* ---------- Final CTA ---------- */
-.final{ background:var(--ink); color:#fff; padding:64px 0; }
-@media (min-width:960px){ .final{ padding:88px 0; } }
-.final-inner{ max-width:760px; }
-.final h2{ color:#fff; font-size:clamp(1.9rem, 1.45rem + 1.8vw, 2.8rem); letter-spacing:-.01em; margin-bottom:16px; }
-.final p{ color:#d2dedb; font-size:1.15rem; max-width:40em; margin-bottom:28px; }
-.final a:not(.btn){ color:#fff; }
+.final { padding-block: clamp(48px, 6vw, 80px); background: var(--ink); color: #fff; }
+.final-inner { display: grid; gap: 26px; }
+.final-copy h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(1.9rem, 1.45rem + 1.8vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.final-copy p {
+  margin: 0;
+  max-width: none;
+  color: #dcebe6;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.final-copy p + p { margin-top: 10px; }
+.final-copy strong { color: #fff; }
+.final-actions { max-width: 480px; }
+.final-buttons { display: grid; gap: 10px; }
+.final-buttons > * { width: 100%; min-height: 56px; }
+.final-request-note {
+  margin: 10px 0 0;
+  color: #dcebe6;
+  font-size: .9375rem;
+  text-align: center;
+}
+@media (min-width: 960px) {
+  .final-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+    align-items: center;
+    gap: clamp(32px, 6vw, 90px);
+  }
+}
 
 /* ---------- Footer ---------- */
 .site-footer{ padding:56px 0 28px; border-top:1px solid var(--line); }
@@ -1375,11 +1403,17 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 <!-- ================= 7. FINAL CTA ================= -->
 <section class="final on-dark" aria-labelledby="final-title">
   <div class="wrap final-inner">
-    <h2 id="final-title">Get your sick child seen <span class="js-at-office">at a Lake County office near you</span></h2>
-    <p>Call to book a sick visit, or come to Morning Sick Call 8–9 a.m. <span class="js-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>. The same number reaches medical professionals 24/7.</p>
-    <div class="cta-row">
-      <a class="btn btn-call btn-lg js-tel" href="tel:+18472951220"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us <span class="js-phone">(847) 295-1220</span></a>
-      <button class="btn btn-outline-light btn-lg js-open-form" type="button">Request Appointment</button>
+    <div class="final-copy">
+      <h2 id="final-title">Need a sick visit in <span class="js-city">Lake County</span>?</h2>
+      <p>Call for a sick appointment. Our team offers phone guidance 24/7.</p>
+      <p><strong>Morning Sick Call</strong> runs 8–9 a.m. <span class="js-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>.</p>
+    </div>
+    <div class="final-actions">
+      <div class="final-buttons">
+        <a class="btn btn-call btn-lg js-tel" href="tel:+18472951220"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us <span class="js-phone">(847) 295-1220</span></a>
+        <button class="btn btn-outline-light btn-lg js-open-form" type="button" aria-haspopup="dialog" aria-describedby="final-request-note">Request Appointment</button>
+      </div>
+      <p class="final-request-note" id="final-request-note">The form sends an appointment request to the practice.</p>
     </div>
   </div>
 </section>
