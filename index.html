@@ -790,18 +790,62 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 }
 
 /* ---------- Footer ---------- */
-.site-footer{ padding:56px 0 28px; border-top:1px solid var(--line); }
-.footer-grid{ display:grid; gap:32px; }
-@media (min-width:960px){ .footer-grid{ grid-template-columns:1.1fr 2.6fr; gap:56px; } }
-.footer-brand img{ height:46px; width:auto; margin-bottom:14px; }
-.footer-brand p{ color:var(--ink-2); font-size:1rem; margin-bottom:10px; }
-.footer-offices{ list-style:none; display:grid; gap:24px; }
-@media (min-width:640px){ .footer-offices{ grid-template-columns:repeat(3,1fr); } }
-.footer-office h3{ font-size:1.05rem; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
-.footer-office p{ margin:0 0 4px; font-size:.97rem; color:var(--ink-2); line-height:1.45; }
-.footer-office.is-current h3::after{ content:"Your selected office"; font-size:.78rem; font-weight:600; color:var(--green-dk); background:#e3f3ed; padding:2px 8px; border-radius:999px; }
-.footer-bottom{ margin-top:40px; padding-top:20px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; font-size:.95rem; color:var(--ink-3); }
-.footer-links{ display:flex; flex-wrap:wrap; gap:8px 22px; list-style:none; }
+.site-footer {
+  padding: clamp(30px, 4.5vw, 56px) 0 20px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+.footer-grid { display: grid; gap: 16px; }
+.footer-brand img { height: 46px; width: auto; margin-bottom: 12px; }
+.footer-brand p { margin: 0 0 8px; color: var(--ink-2); font-size: 1rem; }
+.footer-brand p:last-child { margin-bottom: 0; }
+.footer-brand a[href^="tel:"] { font-weight: 700; }
+.footer-offices { display: grid; margin: 0; padding: 0; list-style: none; }
+.footer-office h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+.footer-office-link { display: inline-flex; align-items: center; min-height: 36px; }
+.footer-office address, .footer-office p { margin: 0 0 4px; color: var(--ink-2); font-size: .97rem; line-height: 1.45; }
+.footer-office address { font-style: normal; }
+.footer-selected {
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--green-dk);
+  background: #e3f3ed;
+  font-size: .78rem;
+  font-weight: 600;
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 24px;
+  margin-top: clamp(14px, 4vw, 40px);
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: .9375rem;
+}
+.footer-bottom p { margin: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 639px) {
+  .footer-office { padding: 2px 0 10px; }
+  .footer-office + .footer-office { border-top: 1px solid var(--line); }
+  .footer-office-link { min-height: 44px; }
+}
+@media (min-width: 640px) {
+  .footer-offices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+}
+@media (min-width: 960px) {
+  .footer-grid { grid-template-columns: 1.1fr 2.6fr; gap: clamp(24px, 4vw, 56px); }
+}
 
 /* ---------- Mobile sticky call ---------- */
 .sticky-call{ display:none; }
@@ -1427,32 +1471,34 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       <div class="footer-brand">
         <a href="https://lakeforestpediatrics.com/"><img src="https://files.leadconnectorhq.com/file/6b05e59ed40dd20617f91865/lake-forest-pediatrics-logo.png" alt="Lake Forest Pediatric Associates" width="166" height="46" loading="lazy"></a>
         <p>Pediatric care for children from newborns to age 22 in Lake County, Illinois.</p>
-        <p><a class="js-tel" href="tel:+18472951220" style="font-weight:700"><span class="js-phone">(847) 295-1220</span></a><br>Available 24/7</p>
+        <p><a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a><br>24/7 phone guidance</p>
       </div>
       <ul class="footer-offices">
         <li class="footer-office" data-office="lake-bluff">
-          <h3>Lake Bluff</h3>
-          <p>917 Sherwood Drive<br>Lake Bluff, IL 60044</p>
+          <h3><a class="footer-office-link" href="?location=lake-bluff#office">Lake Bluff</a><span class="footer-selected" hidden>Your selected office</span></h3>
+          <address>917 Sherwood Drive<br>Lake Bluff, IL 60044</address>
           <p>Mon–Fri 8 a.m.–5 p.m.<br>Sat 8 a.m.–12 p.m.</p>
         </li>
         <li class="footer-office" data-office="lindenhurst">
-          <h3>Lindenhurst</h3>
-          <p>2592 Grand Avenue<br>Lindenhurst, IL 60046</p>
+          <h3><a class="footer-office-link" href="?location=lindenhurst#office">Lindenhurst</a><span class="footer-selected" hidden>Your selected office</span></h3>
+          <address>2592 Grand Avenue<br>Lindenhurst, IL 60046</address>
           <p>Mon–Fri 8 a.m.–5 p.m.<br>Sat 8 a.m.–12 p.m.</p>
         </li>
         <li class="footer-office" data-office="vernon-hills">
-          <h3>Vernon Hills</h3>
-          <p>565 Lakeview Pkwy, Suite 105<br>Vernon Hills, IL 60061</p>
+          <h3><a class="footer-office-link" href="?location=vernon-hills#office">Vernon Hills</a><span class="footer-selected" hidden>Your selected office</span></h3>
+          <address>565 Lakeview Pkwy, Suite 105<br>Vernon Hills, IL 60061</address>
           <p>Mon–Fri 8 a.m.–5 p.m.</p>
         </li>
       </ul>
     </div>
     <div class="footer-bottom">
       <p style="margin:0">© <span id="year">2026</span> {{location.name}} | All rights reserved.</p>
-      <ul class="footer-links">
-        <li><a href="https://lakeforestpediatrics.com/privacy-policy/" rel="noopener">Privacy Policy</a></li>
-        <li><a href="https://lakeforestpediatrics.com/" rel="noopener">Visit Our Website</a></li>
-      </ul>
+      <nav aria-label="Practice links">
+        <ul class="footer-links">
+          <li><a href="https://lakeforestpediatrics.com/privacy-policy/" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://lakeforestpediatrics.com/" rel="noopener">Visit Our Website</a></li>
+        </ul>
+      </nav>
     </div>
   </div>
 </footer>
@@ -1722,7 +1768,13 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     }
 
     $$(".js-pick-office").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-office") === key)); });
-    $$(".footer-office").forEach(function(li){ li.classList.toggle("is-current", li.getAttribute("data-office") === key); });
+    $$(".footer-office").forEach(function(li){
+      var selected = li.getAttribute("data-office") === key;
+      var link = li.querySelector(".footer-office-link");
+      li.querySelector(".footer-selected").hidden = !selected;
+      if (selected) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
 
     if (opts && opts.updateUrl && window.history && history.replaceState){
       var p = new URLSearchParams(window.location.search);
@@ -1730,6 +1782,14 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       history.replaceState(null, "", window.location.pathname + "?" + p.toString() + window.location.hash);
     }
   }
+
+  $$(".footer-office-link").forEach(function(link){
+    var destination = new URL(link.href);
+    var officeKey = destination.searchParams.get("location");
+    destination.search = window.location.search;
+    destination.searchParams.set("location", officeKey);
+    link.href = destination.href;
+  });
 
   var params = new URLSearchParams(window.location.search);
   var initial = ALIAS[norm(params.get("location"))] || null;
