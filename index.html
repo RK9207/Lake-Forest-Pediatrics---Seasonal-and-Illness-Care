@@ -896,7 +896,7 @@ html.modal-open{ overflow:hidden; }
 html:has(.office-picker-dialog[open]){ overflow:hidden; }
 .office-picker-dialog{ width:min(480px, calc(100% - 24px)); }
 .form-frame{ padding:4px 14px 16px; }
-.form-frame iframe{ display:block; width:100%; min-height:745px; margin-inline:auto; }
+.form-frame iframe{ display:block; width:100%; margin-inline:auto; }
 @media (max-width:559px){
   .appt-dialog:not(.office-picker-dialog){ width:100%; max-width:100%; height:100dvh; max-height:100dvh; margin:0; border-radius:0; }
 }
@@ -1581,13 +1581,10 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     <a class="chip" data-office-option href="?location=vernon-hills&amp;request=1">Vernon Hills</a>
   </div>
   <div class="form-frame only-office">
-    <!-- GHL form embed (brief). Only change: id + data-layout-iframe-id use the formEmbed- prefix (GHL autoscroll fix).
-         PENDING: per-office forms or a shared-form office field; verify office routing in a test submission. -->
+    <!-- Set office-specific iframe attributes before mounting. Keep the formEmbed- prefix to avoid GHL autoscroll. -->
     <template id="appt-form-template">
       <iframe
-          src="https://api.onspirepulse.com/widget/form/ryKCAkgu5Mxkk1rc1GJj"
           style="width:100%;height:100%;border:none;border-radius:8px"
-          id="formEmbed-ryKCAkgu5Mxkk1rc1GJj"
           data-layout="{'id':'INLINE'}"
           data-trigger-type="alwaysShow"
           data-trigger-value=""
@@ -1595,13 +1592,8 @@ body[data-mode="office"] .only-overview{ display:none !important; }
           data-activation-value=""
           data-deactivation-type="neverDeactivate"
           data-deactivation-value=""
-          data-form-name="Seasonal and Illness Care "
-          data-height="745"
-          data-layout-iframe-id="formEmbed-ryKCAkgu5Mxkk1rc1GJj"
-          data-form-id="ryKCAkgu5Mxkk1rc1GJj"
           data-cookie-consent="true"
           data-cookie-consent-provider="auto"
-          title="Seasonal and Illness Care "
           >
       </iframe>
     </template>
@@ -1614,7 +1606,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   "use strict";
 
   /* ---------- Office data ----------
-     phone and formId can be configured per office. Use the shared values while office-specific values are pending.
+     Each office has a GHL form. Phone links use the practice number until office-specific numbers are supplied.
      map: All three offices use OAP with Google Maps fallbacks.
      Add office.googleReviews from verified Google data when approved.
      Shape: { url, rating, count, quotes: [{ text, author }] }. */
@@ -1623,6 +1615,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   var OFFICES = {
     "lake-bluff": {
       name: "Lake Bluff",
+      form: { id: "ryKCAkgu5Mxkk1rc1GJj", name: "Seasonal and Illness Care - Lake Bluff", height: 745 },
       googleReviews: {
         quotes: [
           { author: "Jennifer Luczkowiak", rating: 5, text: "We’ve been going there for 14+ years with 3 kids and have never had a bad experience. We’ve had the same primary for all those years but have seen many of the docs for sick calls. The morning sick call is amazing for working parents…" },
@@ -1644,6 +1637,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     },
     "lindenhurst": {
       name: "Lindenhurst",
+      form: { id: "8K0p8jrgnhJjunt4RDUt", name: "Seasonal and Illness Care - Linderhurst", height: 675 },
       googleReviews: {
         quotes: [
           { author: "Amber", rating: 5, text: "The 8AM sick visits have been so handy during the school year with all the sickness going around it has been very convenient not having to make an appointment and wait to see the doctor." },
@@ -1665,6 +1659,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     },
     "vernon-hills": {
       name: "Vernon Hills",
+      form: { id: "Ok0ghEaoD8JNpIGK3D14", name: "Seasonal and Illness Care - Vernon Hills", height: 675 },
       googleReviews: {
         quotes: [
           { author: "Jen Sobacki", rating: 5, text: "Dr. Bevan is simply the best. Caring, thorough and responsive. She has cared for my 3 teenagers since they were born. All of the doctors we have encountered through sick visits, etc have all been great." },
@@ -1957,11 +1952,13 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     const template = document.getElementById("appt-form-template");
     if (!initial || !template) return;
     const frame = template.content.querySelector("iframe");
-    const formId = OFFICES[initial].formId ?? frame.dataset.formId;
-    frame.src = new URL(encodeURIComponent(formId), frame.src).href;
-    frame.id = `formEmbed-${formId}`;
-    frame.dataset.layoutIframeId = frame.id;
-    frame.dataset.formId = formId;
+    const office = OFFICES[initial];
+    const { id, name, height } = office.form;
+    frame.src = `https://api.onspirepulse.com/widget/form/${encodeURIComponent(id)}`;
+    frame.id = `formEmbed-${id}`;
+    frame.title = `Seasonal and Illness Care appointment request for ${office.name}`;
+    frame.style.minHeight = `${height}px`;
+    Object.assign(frame.dataset, { formName: name, height, layoutIframeId: frame.id, formId: id });
     template.replaceWith(template.content);
 
     const script = document.createElement("script");
