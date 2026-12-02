@@ -720,12 +720,6 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .final-actions { max-width: 480px; }
 .final-buttons { display: grid; gap: 10px; }
 .final-buttons > * { width: 100%; min-height: 56px; }
-.final-request-note {
-  margin: 10px 0 0;
-  color: #fff;
-  font-size: .9375rem;
-  text-align: center;
-}
 @media (min-width: 960px) {
   .final-inner {
     grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
@@ -1454,9 +1448,8 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     <div class="final-actions">
       <div class="final-buttons">
         <a class="btn btn-call btn-lg js-tel" href="tel:+18472951220"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us <span class="js-phone">(847) 295-1220</span></a>
-        <button class="btn btn-outline-light btn-lg js-open-form" type="button" aria-haspopup="dialog" aria-describedby="final-request-note">Request Appointment</button>
+        <button class="btn btn-outline-light btn-lg js-open-form" type="button" aria-haspopup="dialog">Request Appointment</button>
       </div>
-      <p class="final-request-note" id="final-request-note">The form sends an appointment request to the practice.</p>
     </div>
   </div>
 </section>
