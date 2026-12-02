@@ -145,12 +145,16 @@ ul,ol{ margin:0; padding:0; }
 @media (max-width:420px){ .hero{ padding-block:26px; } .hero-lead{ font-size:1.0625rem; } }
 @media (max-width:639px){ .hero-access .chip{ padding-inline:9px; font-size:.9375rem; } }
 
+.hero-selected-office { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; }
+.hero-selected-office[hidden] { display: none; }
+.change-office { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
+a.chip{ display:inline-flex; align-items:center; text-decoration:none; }
 .office-chooser{ margin-top:22px; }
 .office-chooser p{ margin:0 0 10px; font-weight:600; }
 .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
 .chip{ font:600 1rem/1 var(--font); min-height:44px; padding:.6rem 1rem; border-radius:999px; border:1.5px solid var(--blue); background:#fff; color:var(--blue); cursor:pointer; }
 .chip:hover{ background:#eef5fc; }
-.chip[aria-pressed="true"]{ background:var(--blue); color:#fff; }
+.chip[aria-current="page"]{ background:var(--blue); color:#fff; }
 
 .hero-media{ display:none; }
 .hero-media img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); }
@@ -837,6 +841,7 @@ html.modal-open{ overflow:hidden; }
 .dialog-intro{ padding:16px 22px 4px; color:var(--ink-2); font-size:1rem; text-align:center; }
 .dialog-intro p{ margin:0 auto 10px; }
 .dialog-intro a{ font-weight:700; white-space:nowrap; }
+.dialog-office-options{ justify-content:center; padding:0 14px 16px; }
 .form-frame{ padding:4px 14px 16px; }
 .form-frame iframe{ display:block; width:100%; min-height:745px; margin-inline:auto; }
 @media (max-width:559px){
@@ -952,13 +957,16 @@ body[data-mode="office"] .only-overview{ display:none !important; }
           <a class="hero-access-link" href="#route-sick-title">Check-in steps</a>
           <a class="hero-access-link only-office js-hero-directions" href="#office">Get Directions</a>
         </div>
-        <!-- Overview only: office chooser for missing/unknown ?location= -->
-        <div class="office-chooser only-overview">
+        <p class="hero-selected-office" data-selected-office hidden>
+          <strong data-selected-office-name></strong>
+          <button class="change-office" type="button" aria-controls="hero-office-picker" aria-expanded="false">Change office</button>
+        </p>
+        <div class="office-chooser" id="hero-office-picker">
           <p id="hero-chooser-label">Choose an office for hours and directions</p>
           <div class="chip-row" role="group" aria-labelledby="hero-chooser-label">
-            <button class="chip js-pick-office" type="button" data-office="lake-bluff" aria-pressed="false">Lake Bluff</button>
-            <button class="chip js-pick-office" type="button" data-office="lindenhurst" aria-pressed="false">Lindenhurst</button>
-            <button class="chip js-pick-office" type="button" data-office="vernon-hills" aria-pressed="false">Vernon Hills</button>
+            <a class="chip" data-office-option href="?location=lake-bluff#office">Lake Bluff</a>
+            <a class="chip" data-office-option href="?location=lindenhurst#office">Lindenhurst</a>
+            <a class="chip" data-office-option href="?location=vernon-hills#office">Vernon Hills</a>
           </div>
         </div>
       </div>
@@ -1215,7 +1223,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 </section>
 
 <!-- ================= 5. SELECTED OFFICE + DIRECTIONS ================= -->
-<section class="section office" id="office" aria-labelledby="office-title">
+<section class="section office" id="office" aria-labelledby="office-title" tabindex="-1">
   <div class="wrap">
     <div class="section-head">
       <h2 id="office-title" tabindex="-1">Find your office</h2>
@@ -1223,11 +1231,11 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       <p class="only-office">Address, hours and directions for <span class="js-office-label-short">your</span> office, so you know exactly where to go.</p>
     </div>
 
-    <div class="office-switch" role="group" aria-labelledby="office-switch-label">
+    <div class="office-switch only-overview" role="group" aria-labelledby="office-switch-label">
       <span id="office-switch-label">Office:</span>
-      <button class="chip js-pick-office" type="button" data-office="lake-bluff" aria-pressed="false">Lake Bluff</button>
-      <button class="chip js-pick-office" type="button" data-office="lindenhurst" aria-pressed="false">Lindenhurst</button>
-      <button class="chip js-pick-office" type="button" data-office="vernon-hills" aria-pressed="false">Vernon Hills</button>
+      <a class="chip" data-office-option href="?location=lake-bluff#office">Lake Bluff</a>
+      <a class="chip" data-office-option href="?location=lindenhurst#office">Lindenhurst</a>
+      <a class="chip" data-office-option href="?location=vernon-hills#office">Vernon Hills</a>
     </div>
 
     <!-- Selected office view -->
@@ -1464,11 +1472,17 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     <button class="dialog-close" type="button" id="appt-close" aria-label="Close appointment request"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <div class="dialog-intro" id="appt-intro">
-    <p>You’re sending an appointment request <span class="js-at-office">to Lake Forest Pediatric Associates</span>.<span class="only-overview"> Let us know which office you prefer: Lake Bluff, Lindenhurst or Vernon Hills.</span> This sends a request; it doesn’t book a confirmed time.</p>
+    <p class="only-overview">Choose an office to request an appointment.</p>
+    <p class="only-office">You’re requesting an appointment for <strong class="js-at-office"></strong>. The practice will confirm your appointment time.</p>
     <p>If the form doesn’t load or your child needs care today, please call <a class="js-tel" href="tel:+18472951220"><span class="js-phone">(847) 295-1220</span></a>.</p>
     <p>Have a portal account? <a href="https://29161-1.portal.athenahealth.com/">Check available sick visits</a>.</p>
   </div>
-  <div class="form-frame">
+  <div class="dialog-office-options chip-row only-overview" role="group" aria-label="Choose your office">
+    <a class="chip" data-office-option href="?location=lake-bluff&amp;request=1">Lake Bluff</a>
+    <a class="chip" data-office-option href="?location=lindenhurst&amp;request=1">Lindenhurst</a>
+    <a class="chip" data-office-option href="?location=vernon-hills&amp;request=1">Vernon Hills</a>
+  </div>
+  <div class="form-frame only-office">
     <!-- GHL form embed (brief). Only change: id + data-layout-iframe-id use the formEmbed- prefix (GHL autoscroll fix).
          PENDING: per-office forms or a shared-form office field; verify office routing in a test submission. -->
     <template id="appt-form-template">
@@ -1501,7 +1515,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   "use strict";
 
   /* ---------- Office data ----------
-     phone: replace with each office's tracking number when supplied.
+     phone and formId can be configured per office. Use the shared values while office-specific values are pending.
      map: All three offices use OAP with Google Maps fallbacks.
      Add office.googleReviews from verified Google data when approved.
      Shape: { url, rating, count, quotes: [{ text, author }] }. */
@@ -1705,9 +1719,9 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   /* ---------- Apply office ---------- */
   var mapEl = document.getElementById("office-map");
 
-  function apply(key, opts){
+  function apply(key){
     var o = key ? OFFICES[key] : null;
-    var phone = o ? o.phone : MAIN;
+    var phone = o?.phone ?? MAIN;
 
     document.body.setAttribute("data-mode", o ? "office" : "overview");
     document.body.setAttribute("data-office", key || "");
@@ -1724,7 +1738,10 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     setText(".js-access-saturday", !o ? "Lake Bluff and Lindenhurst only. Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m." :
       o.saturday ? "Office hours 8 a.m.–noon. Morning Sick Call 8–9 a.m." : "Vernon Hills is closed. Lake Bluff and Lindenhurst offer Morning Sick Call 8–9 a.m.");
     renderGoogleReviews(o, key);
-    setText(".js-at-office", o ? "to our " + o.name + " office" : "to Lake Forest Pediatric Associates");
+    setText(".js-at-office", o ? o.name + " office" : "");
+    setText("[data-selected-office-name]", o ? o.name + " office" : "");
+    document.querySelector("[data-selected-office]").hidden = !o;
+    document.getElementById("hero-office-picker").hidden = Boolean(o);
     document.title = (o ? "Pediatric Sick Visits in " + o.name + ", IL" : "Pediatric Sick Visits in Lake County, IL") +
                      " | Lake Forest Pediatric Associates";
 
@@ -1756,7 +1773,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       else sat.innerHTML = "<p>The Vernon Hills office is closed on weekends. Saturday Morning Sick Call, 8–9 a.m., is available at the Lake Bluff and Lindenhurst offices.</p>";
     }
 
-    $$(".js-pick-office").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-office") === key)); });
     $$(".footer-office").forEach(function(li){
       var selected = li.getAttribute("data-office") === key;
       var link = li.querySelector(".footer-office-link");
@@ -1765,34 +1781,30 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       else link.removeAttribute("aria-current");
     });
 
-    if (opts && opts.updateUrl && window.history && history.replaceState){
-      var p = new URLSearchParams(window.location.search);
-      p.set("location", key);
-      history.replaceState(null, "", window.location.pathname + "?" + p.toString() + (opts.hash || window.location.hash));
-    }
   }
-
-  $$(".footer-office-link").forEach(function(link){
-    var destination = new URL(link.href);
-    var officeKey = destination.searchParams.get("location");
-    destination.search = window.location.search;
-    destination.searchParams.set("location", officeKey);
-    link.href = destination.href;
-  });
 
   var params = new URLSearchParams(window.location.search);
   var initial = ALIAS[norm(params.get("location"))] || null;
+
+  $$("[data-office-option], .footer-office-link").forEach(function(link){
+    var destination = new URL(link.href);
+    var officeKey = destination.searchParams.get("location");
+    var openAfterSelect = destination.searchParams.has("request");
+    destination.search = window.location.search;
+    destination.searchParams.set("location", officeKey);
+    destination.searchParams.delete("request");
+    if (openAfterSelect) destination.searchParams.set("request", "1");
+    if (link.closest("#hero-office-picker") && officeKey === initial) link.setAttribute("aria-current", "page");
+    link.href = destination.href;
+  });
+
   apply(initial);
 
-  document.addEventListener("click", function(e){
-    var b = e.target.closest && e.target.closest(".js-pick-office");
-    if (!b) return;
-    const fromHero = Boolean(b.closest(".hero"));
-    apply(b.getAttribute("data-office"), { updateUrl: true, hash: fromHero ? "#office" : "" });
-    if (fromHero) {
-      document.getElementById("office").scrollIntoView();
-      document.getElementById("office-title").focus({ preventScroll: true });
-    }
+  document.querySelector(".change-office").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    const picker = document.getElementById("hero-office-picker");
+    picker.hidden = !picker.hidden;
+    button.setAttribute("aria-expanded", String(!picker.hidden));
   });
 
   /* ---------- Appointment dialog ---------- */
@@ -1801,7 +1813,13 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 
   function loadAppointmentForm(){
     const template = document.getElementById("appt-form-template");
-    if (!template) return;
+    if (!initial || !template) return;
+    const frame = template.content.querySelector("iframe");
+    const formId = OFFICES[initial].formId ?? frame.dataset.formId;
+    frame.src = new URL(encodeURIComponent(formId), frame.src).href;
+    frame.id = `formEmbed-${formId}`;
+    frame.dataset.layoutIframeId = frame.id;
+    frame.dataset.formId = formId;
     template.replaceWith(template.content);
 
     const script = document.createElement("script");
@@ -1838,6 +1856,13 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     loadAppointmentForm();
   } else {
     window.addEventListener("load", loadAppointmentForm, { once: true });
+  }
+
+  if (initial && params.get("request") === "1") {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("request");
+    history.replaceState(history.state, "", url);
+    openDialog(document.querySelector(".hero .js-open-form"));
   }
 
   /* ---------- Footer year ---------- */
