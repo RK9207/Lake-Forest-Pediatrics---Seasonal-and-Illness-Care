@@ -890,7 +890,7 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   .sticky-call{
     display:flex; position:fixed; left:0; right:0; bottom:0; z-index:70;
     align-items:center; justify-content:center; gap:.6rem;
-    min-height:calc(64px + env(safe-area-inset-bottom, 0px));
+    min-height:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
     padding:0 16px env(safe-area-inset-bottom, 0px);
     background:var(--green); color:#fff; text-decoration:none;
     font-weight:700; font-size:1.125rem; box-shadow:0 -4px 16px rgba(24,40,36,.14);
@@ -1017,6 +1017,76 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     border-inline-start: 1px solid rgb(255 255 255 / 32%);
   }
 }
+
+/* ---------- Mobile layout and section navigation ---------- */
+.mobile-nav-toggle { display: none; }
+@media (max-width: 759px), (max-width: 959px) and (max-height: 600px) and (pointer: coarse) {
+  .header-inner { gap: 8px; }
+  .site-header .logo { flex: 0 1 184px; min-width: 0; }
+  .site-header .btn-outline { min-height: 44px; padding: 6px 8px; font-size: .875rem; text-align: center; }
+  .mobile-nav-toggle:not([hidden]) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #a6c6da;
+    border-radius: 12px;
+    background: #f5faff;
+    color: var(--blue);
+    cursor: pointer;
+  }
+  .mobile-nav-toggle svg { width: 22px; height: 22px; }
+  .mobile-nav-toggle [data-close-icon],
+  .mobile-nav-toggle[aria-expanded="true"] [data-menu-icon] { display: none; }
+  .mobile-nav-toggle[aria-expanded="true"] [data-close-icon] { display: block; }
+  .site-header[data-nav-open] .main-nav {
+    display: block;
+    position: absolute;
+    inset: calc(100% + 1px) max(14px, env(safe-area-inset-right)) auto max(14px, env(safe-area-inset-left));
+    max-width: 32rem;
+    max-height: calc(100dvh - var(--header-h) - var(--bar-h) - 16px - env(safe-area-inset-bottom, 0px));
+    margin-inline: auto;
+    padding: 8px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgb(24 40 36 / 15%);
+  }
+  .main-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .main-nav a { display: flex; padding-inline: 12px; border-radius: 8px; white-space: normal; }
+  .main-nav a:focus-visible { outline-offset: -3px; }
+  html { scroll-padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 12px); }
+}
+@media (max-width: 759px) {
+  .section { padding-block: 40px; }
+  .team-portrait img { aspect-ratio: 640 / 380; object-fit: cover; }
+  .section-head { margin-bottom: 24px; }
+  .trust-strip li { padding-block: 10px; }
+  .trust-strip span { margin-top: 2px; }
+}
+@media (max-width: 479px) {
+  ..hero .cta-row .btn { min-height: 48px; padding: 10px 14px; }
+  .hero-lead { margin-block: 16px 20px; line-height: 1.55; }
+  .hero-access { margin-top: 18px; }
+  .care-tests dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+@media (max-width: 360px) {
+  .site-header .btn-outline { max-width: 8rem; white-space: normal; }
+}
+
+@media (max-width: 759px) {
+  :root { --bar-h: 54px; }
+}
+@media (max-width: 559px) {
+  #appt-dialog { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+  #appt-dialog .dialog-head { padding-top: max(10px, env(safe-area-inset-top, 0px)); padding-bottom: 8px; }
+  #appt-dialog .dialog-intro { padding: 12px 16px 0; }
+  #appt-dialog .form-frame { padding: 4px 8px max(12px, env(safe-area-inset-bottom, 0px)); }
+}
 </style>
 </head>
 
@@ -1085,7 +1155,13 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     <a class="logo" href="https://lakeforestpediatrics.com/">
       <img src="https://files.leadconnectorhq.com/file/6b05e59ed40dd20617f91865/lake-forest-pediatrics-logo.png" alt="Lake Forest Pediatric Associates" width="384" height="118">
     </a>
-    <nav class="main-nav" aria-label="On this page">
+    <button class="mobile-nav-toggle" type="button" aria-label="Page menu" aria-controls="page-navigation" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path data-menu-icon d="M4 6h16M4 12h16M4 18h16"/>
+        <path data-close-icon d="m6 6 12 12M18 6 6 18"/>
+      </svg>
+    </button>
+    <nav class="main-nav" id="page-navigation" aria-label="On this page">
       <ul>
         <li><a href="#getting-seen">Sick Visits</a></li>
         <li><a href="#testing">On-Site Tests</a></li>
@@ -2020,6 +2096,62 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     button.setAttribute("aria-expanded", String(!picker.hidden));
   });
 
+  const mobileNavToggle = document.querySelector(".mobile-nav-toggle");
+  const pageNavigation = document.getElementById("page-navigation");
+  const pageHeader = mobileNavToggle.closest(".site-header");
+  const mobileHeader = matchMedia("(max-width: 759px), (max-width: 959px) and (max-height: 600px) and (pointer: coarse)");
+
+  function setPageMenu(open) {
+    mobileNavToggle.setAttribute("aria-expanded", String(open));
+    pageHeader.toggleAttribute("data-nav-open", open);
+  }
+
+  mobileNavToggle.hidden = false;
+  mobileNavToggle.addEventListener("click", () => {
+    setPageMenu(!pageHeader.hasAttribute("data-nav-open"));
+  });
+  mobileHeader.addEventListener("change", () => setPageMenu(false));
+  function closePageMenuFromOutside(event) {
+    if (pageHeader.hasAttribute("data-nav-open") && !pageHeader.contains(event.target)) setPageMenu(false);
+  }
+  
+  document.addEventListener("click", closePageMenuFromOutside);
+  document.addEventListener("focusin", closePageMenuFromOutside);
+  pageHeader.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !pageHeader.hasAttribute("data-nav-open")) return;
+    event.preventDefault();
+    setPageMenu(false);
+    mobileNavToggle.focus();
+  });
+  pageNavigation.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !pageHeader.hasAttribute("data-nav-open") ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    setPageMenu(false);
+    if (window.location.hash !== link.hash) history.pushState(history.state, "", link.hash);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  });
+
+  function prewarmAppointmentForm() {
+    if (!mobileHeader.matches) {
+      loadAppointmentForm();
+      return;
+    }
+
+    const connection = navigator.connection;
+    if (connection?.saveData || connection?.effectiveType?.includes("2g")) return;
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(loadAppointmentForm, { timeout: 1800 });
+    } else {
+      window.setTimeout(loadAppointmentForm, 300);
+    }
+  }
+
   /* ---------- Appointment dialog ---------- */
   var dialog = document.getElementById("appt-dialog");
   var lastTrigger = null;
@@ -2043,6 +2175,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   }
 
   function openDialog(trigger){
+    setPageMenu(false);
     lastTrigger = trigger || null;
     document.documentElement.classList.add("modal-open");
     if (typeof dialog.showModal === "function"){ dialog.showModal(); }
@@ -2068,9 +2201,9 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   dialog.addEventListener("click", function(e){ if (e.target === dialog) closeDialog(); });
 
   if (document.readyState === "complete") {
-    loadAppointmentForm();
+    prewarmAppointmentForm();
   } else {
-    window.addEventListener("load", loadAppointmentForm, { once: true });
+    window.addEventListener("load", prewarmAppointmentForm, { once: true });
   }
 
   if (initial && params.get("request") === "1") {
