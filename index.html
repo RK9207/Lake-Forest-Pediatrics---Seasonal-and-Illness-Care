@@ -1251,7 +1251,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         <p data-review-source>Choose an office to read its Google reviews.</p>
         <p class="review-score" data-review-score hidden></p>
       </div>
-      <a class="btn btn-outline" id="reviews-link" data-review-link hidden target="_blank" rel="noopener">Read all our Google reviews</a>
       <ul class="review-profile-links" data-review-profiles aria-label="Google reviews by office">
         <li><a class="btn btn-outline" data-google-office="lake-bluff" href="https://www.google.com/maps?cid=15893176911217282868" target="_blank" rel="noopener" aria-label="Lake Bluff Google reviews">Lake Bluff</a></li>
         <li><a class="btn btn-outline" data-google-office="lindenhurst" href="https://www.google.com/maps?cid=11291608268123682040" target="_blank" rel="noopener" aria-label="Lindenhurst Google reviews">Lindenhurst</a></li>
@@ -1606,7 +1605,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     const section = document.getElementById("reviews");
     const source = section.querySelector("[data-review-source]");
     const score = section.querySelector("[data-review-score]");
-    const reviewLink = section.querySelector("[data-review-link]");
     const profiles = section.querySelector("[data-review-profiles]");
     const grid = section.querySelector("[data-review-grid]");
     const profile = office && profiles.querySelector(`[data-google-office="${key}"]`);
@@ -1616,9 +1614,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       ? `Google reviews for our ${office.name} office.`
       : "Choose an office to read its Google reviews.";
     profiles.hidden = Boolean(profile);
-    reviewLink.hidden = !profile;
-    if (profile) reviewLink.href = reviews?.url ?? profile.href;
-    else reviewLink.removeAttribute("href");
   
     const hasScore = reviews?.rating != null && reviews?.count != null;
     score.textContent = hasScore ? `${reviews.rating} out of 5 · ${reviews.count} Google reviews` : "";
