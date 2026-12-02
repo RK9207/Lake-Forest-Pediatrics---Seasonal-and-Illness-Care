@@ -844,7 +844,6 @@ html.modal-open{ overflow:hidden; }
 .dialog-office-options{ justify-content:center; padding:0 14px 16px; }
 html:has(.office-picker-dialog[open]){ overflow:hidden; }
 .office-picker-dialog{ width:min(480px, calc(100% - 24px)); }
-.office-picker-dismiss{ text-align:center; padding:0 14px 12px; }
 .form-frame{ padding:4px 14px 16px; }
 .form-frame iframe{ display:block; width:100%; min-height:745px; margin-inline:auto; }
 @media (max-width:559px){
@@ -913,9 +912,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     <a class="chip" href="?location=lindenhurst">Lindenhurst</a>
     <a class="chip" href="?location=vernon-hills">Vernon Hills</a>
   </div>
-  <form method="dialog" class="office-picker-dismiss">
-    <button class="btn btn-outline" type="submit">Continue without choosing</button>
-  </form>
 </dialog>
 <script>
 (() => {
