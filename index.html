@@ -519,27 +519,83 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .review-summary p { margin: 0; color: var(--ink-2); }
 .review-summary .review-score { margin-top: 4px; color: var(--ink); font-size: 1.25rem; font-weight: 700; }
 .review-profile-links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.review-grid { display: grid; gap: 16px; margin-top: 22px; }
+.has-review-quotes .reviews-intro { margin-bottom: 6px; }
+.has-review-quotes .review-summary { padding: 0; border: 0; background: transparent; }
+.review-grid { display: grid; gap: 14px; margin-top: 20px; }
 .review-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
+  min-width: 0;
   margin: 0;
-  padding: clamp(16px, 2.5vw, 24px);
+  padding: clamp(18px, 2.6vw, 28px);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #fff, #f8fbf9);
+  box-shadow: 0 8px 22px rgb(24 40 36 / 5%);
 }
-.review-card blockquote { margin: 0; overflow-wrap: anywhere; }
-.review-card figcaption { margin-top: auto; color: var(--ink-2); font-size: .9375rem; font-weight: 700; }
-@media (max-width: 699px) {
-  .review-card:nth-child(n + 4) { display: none; }
+.review-card blockquote { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.review-card figcaption {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 700;
 }
-@media (min-width: 700px) {
-  .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.review-stars { color: #805115; font-size: .9rem; letter-spacing: .12em; line-height: 1.2; }
+.review-featured > :first-child {
+  justify-content: center;
+  padding: clamp(22px, 3.5vw, 42px);
+  border-color: #aacfbf;
+  border-top: 3px solid #6baa94;
+  background: radial-gradient(ellipse at top right, #f5faf6, #deefe6 75%);
+}
+.review-featured > :first-child blockquote {
+  font-size: clamp(1.12rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+.review-featured > :first-child figcaption { margin-top: 6px; color: #155953; }
+.review-more { display: none; margin-top: 16px; }
+.review-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #aacfbf;
+  border-radius: 999px;
+  background: #f5faf7;
+  color: #155953;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.review-more summary::-webkit-details-marker { display: none; }
+.review-more summary:hover { background: #deefe6; }
+.review-more [data-review-hide], .review-more[open] [data-review-show] { display: none; }
+.review-more[open] [data-review-hide] { display: inline; }
+.review-more-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #deefe6;
+  line-height: 1;
+}
+.review-more-icon::before { content: "+"; }
+.review-more[open] .review-more-icon::before { content: "−"; }
+.review-more .review-grid { margin-top: 12px; }
+@media (min-width: 700px) and (max-width: 1023px) {
+  .review-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-featured > :first-child { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) {
-  .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .review-featured { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .review-featured > :first-child { grid-row: span 2; }
+  .review-more { display: block; }
+  .review-more .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ---------- Office ---------- */
@@ -1251,7 +1307,15 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         <li><a class="btn btn-outline" data-google-office="vernon-hills" href="https://www.google.com/maps?cid=11708032221257888311" target="_blank" rel="noopener" aria-label="Vernon Hills Google reviews">Vernon Hills</a></li>
       </ul>
     </div>
-    <div class="review-grid" data-review-grid hidden></div>
+    <div class="review-grid review-featured" data-review-grid hidden></div>
+    <details class="review-more" data-review-more hidden>
+      <summary>
+        <span data-review-show></span>
+        <span data-review-hide></span>
+        <span class="review-more-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="review-grid" data-review-extra></div>
+    </details>
   </div>
 </section>
 
@@ -1557,6 +1621,16 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   var OFFICES = {
     "lake-bluff": {
       name: "Lake Bluff",
+      googleReviews: {
+        quotes: [
+          { author: "Jennifer Luczkowiak", rating: 5, text: "We’ve been going there for 14+ years with 3 kids and have never had a bad experience. We’ve had the same primary for all those years but have seen many of the docs for sick calls. The morning sick call is amazing for working parents…" },
+          { author: "Maricely Rodriguez", rating: 5, text: "Dr wang has made us as new parents so relaxed and feel extremely confident about being new parents." },
+          { author: "Yoyo T", rating: 5, text: "We’ve been bringing our three children to the Lake Forest pediatric office for over 11 years. The staff is kind, professional, and truly attentive, always making our kids and us feel comfortable." },
+          { author: "Alexandra Decker", rating: 5, text: "We absolutely love the team at Lake Forest Pediatrics. Dr. Hamvas and all the staff have been professional and kind, and integral in helping both our children be the healthiest and happiest they can be." },
+          { author: "Paula Denise Johnson", rating: 5, text: "Our family is incredibly grateful for the care our children receive at this pediatric office. The entire team is always thorough, attentive, and genuinely caring. Every visit, the providers take the time to listen to our concerns, answer questions, and ensure our kids feel comfortable and supported." },
+          { author: "STAUFFER", rating: 5, text: "Every visit at LF Peds is seamless. Dr. Gadek takes exceptional care of my kids and addresses all my questions and concerns. So grateful for her guidance and support!" },
+        ],
+      },
       street: "917 Sherwood Drive",
       cityLine: "Lake Bluff, IL 60044",
       phone: MAIN,
@@ -1602,9 +1676,11 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     const grid = section.querySelector("[data-review-grid]");
     const profile = office && profiles.querySelector(`[data-google-office="${key}"]`);
     const reviews = office?.googleReviews;
+    const quotes = (reviews?.quotes ?? []).slice(0, 6);
+    section.classList.toggle("has-review-quotes", quotes.length > 0);
   
     source.textContent = profile
-      ? `Google reviews for our ${office.name} office.`
+      ? (quotes.length ? `${office.name} office` : `Google reviews for our ${office.name} office.`)
       : "Choose an office to read its Google reviews.";
     profiles.hidden = Boolean(profile);
   
@@ -1612,18 +1688,35 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     score.textContent = hasScore ? `${reviews.rating} out of 5 · ${reviews.count} Google reviews` : "";
     score.hidden = !hasScore;
   
-    grid.textContent = "";
-    for (const { text, author } of (reviews?.quotes ?? []).slice(0, 6)) {
+    const more = section.querySelector("[data-review-more]");
+    const extraGrid = more.querySelector("[data-review-extra]");
+    grid.replaceChildren();
+    extraGrid.replaceChildren();
+    quotes.forEach(({ text, author, rating }, index) => {
       const card = document.createElement("figure");
       const quote = document.createElement("blockquote");
       const credit = document.createElement("figcaption");
       card.className = "review-card";
+      if (Number.isInteger(rating) && rating >= 1 && rating <= 5) {
+        const stars = document.createElement("span");
+        stars.className = "review-stars";
+        stars.setAttribute("role", "img");
+        stars.setAttribute("aria-label", `${rating} out of 5 stars`);
+        stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+        card.append(stars);
+      }
       quote.textContent = text;
       credit.textContent = author;
       card.append(quote, credit);
-      grid.append(card);
-    }
-    grid.hidden = grid.childElementCount === 0;
+      (index < 3 ? grid : extraGrid).append(card);
+    });
+    grid.hidden = !quotes.length;
+    const extraCount = extraGrid.childElementCount;
+    more.hidden = extraCount === 0;
+    more.open = false;
+    const noun = extraCount === 1 ? "review" : "reviews";
+    more.querySelector("[data-review-show]").textContent = `Show ${extraCount} more ${noun}`;
+    more.querySelector("[data-review-hide]").textContent = `Hide ${extraCount} ${noun}`;
   }
 
   /* ---------- Office OAP maps ---------- */
