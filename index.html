@@ -119,8 +119,9 @@ ul,ol{ margin:0; padding:0; }
   text-decoration: none;
   white-space: nowrap;
 }
-.main-nav a:hover { background: #e4f0e9; color: #155953; }
-.main-nav a[aria-current="location"] { background: #dceee5; color: #155953; }
+@media (hover: hover) {
+  .main-nav a:hover { background: #e4f0e9; color: #155953; }
+}
 .header-actions{ display:flex; align-items:center; gap:12px; flex:none; }
 .header-actions .btn{ min-height:46px; padding:.55rem 1.05rem; font-size:1rem; }
 @media (min-width:1280px){
@@ -2059,16 +2060,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     history.replaceState(history.state, "", url);
     openDialog(document.querySelector(".hero .js-open-form"));
   }
-
-  const headerLinks = document.querySelectorAll(".main-nav a");
-  function updateHeaderLocation() {
-    for (const link of headerLinks) {
-      if (link.hash === window.location.hash) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-  }
-  window.addEventListener("hashchange", updateHeaderLocation);
-  updateHeaderLocation();
 
   /* ---------- Footer year ---------- */
   var y = document.getElementById("year");
