@@ -843,10 +843,12 @@ html.modal-open{ overflow:hidden; }
 .dialog-intro p{ margin:0 auto 10px; }
 .dialog-intro a{ font-weight:700; white-space:nowrap; }
 .dialog-office-options{ justify-content:center; padding:0 14px 16px; }
+.office-picker-dialog{ width:min(480px, calc(100% - 24px)); }
+.office-picker-dismiss{ text-align:center; padding:0 14px 12px; }
 .form-frame{ padding:4px 14px 16px; }
 .form-frame iframe{ display:block; width:100%; min-height:745px; margin-inline:auto; }
 @media (max-width:559px){
-  .appt-dialog{ width:100%; max-width:100%; height:100dvh; max-height:100dvh; margin:0; border-radius:0; }
+  .appt-dialog:not(.office-picker-dialog){ width:100%; max-width:100%; height:100dvh; max-height:100dvh; margin:0; border-radius:0; }
 }
 
 /* ---------- Mode toggles (overview vs. selected office) ---------- */
@@ -1511,6 +1513,23 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   </div>
 </dialog>
 
+<dialog class="appt-dialog office-picker-dialog" id="office-picker-dialog" aria-labelledby="office-picker-title" aria-describedby="office-picker-intro">
+  <div class="dialog-head">
+    <h2 id="office-picker-title">Choose your office</h2>
+  </div>
+  <div class="dialog-intro">
+    <p id="office-picker-intro">Choose the office that’s easiest for your family to get to. You’ll see its hours and directions.</p>
+  </div>
+  <div class="dialog-office-options chip-row" role="group" aria-label="Office choices">
+    <a class="chip" data-office-option href="?location=lake-bluff">Lake Bluff</a>
+    <a class="chip" data-office-option href="?location=lindenhurst">Lindenhurst</a>
+    <a class="chip" data-office-option href="?location=vernon-hills">Vernon Hills</a>
+  </div>
+  <form method="dialog" class="office-picker-dismiss">
+    <button class="btn btn-outline" type="submit">Continue without choosing</button>
+  </form>
+</dialog>
+
 <script>
 (function(){
   "use strict";
@@ -1864,6 +1883,13 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     url.searchParams.delete("request");
     history.replaceState(history.state, "", url);
     openDialog(document.querySelector(".hero .js-open-form"));
+  }
+
+  const officePicker = document.getElementById("office-picker-dialog");
+  if (!initial && typeof officePicker.showModal === "function") {
+    officePicker.addEventListener("close", () => document.documentElement.classList.remove("modal-open"));
+    officePicker.showModal();
+    document.documentElement.classList.add("modal-open");
   }
 
   /* ---------- Footer year ---------- */
