@@ -140,6 +140,7 @@ ul,ol{ margin:0; padding:0; }
 .hero-access p{ margin:0; }
 .hero-access-actions { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .hero-access-link{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; }
+.hero-access-link[target="_blank"] { gap: .4em; }
 .hero-access .office-chooser{ margin:0; padding-top:12px; border-top:1px solid var(--line); }
 .hero-access .office-chooser p{ margin:0 0 8px; }
 @media (max-width:420px){ .hero{ padding-block:26px; } .hero-lead{ font-size:1.0625rem; } }
@@ -955,7 +956,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
         <p><strong>No appointment needed</strong> · 8–9 a.m. <span class="js-hero-sick-days">Monday–Friday at all three offices, and Saturday in Lake Bluff and Lindenhurst</span>.</p>
         <div class="hero-access-actions">
           <a class="hero-access-link" href="#route-sick-title">Check-in steps</a>
-          <a class="hero-access-link only-office js-hero-directions" href="#office">Get Directions</a>
+          <a class="hero-access-link only-office js-hero-directions" href="#office" target="_blank" rel="noopener" aria-label="Get Directions (opens in a new tab)">Get Directions<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7-9 9m6 1v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
         </div>
         <p class="hero-selected-office" data-selected-office hidden>
           <strong data-selected-office-name></strong>
