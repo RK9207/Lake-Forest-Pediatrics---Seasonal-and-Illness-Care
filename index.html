@@ -649,10 +649,10 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .sick-hours{ margin-top:18px; background:#e3f3ed; border-radius:var(--r-sm); padding:12px 14px; }
 .sick-hours strong{ display:block; color:var(--green-dk); }
 .sick-hours p{ margin:2px 0 0; font-size:.97rem; }
-.map-frame{ position:relative; width:100%; aspect-ratio:4/3; min-height:var(--office-map-height); border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line); background:#e8eeec; }
+.map-frame{ position:relative; width:100%; aspect-ratio:4/3; border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line); background:#e8eeec; }
 @media (max-width:639px){ .map-frame{ aspect-ratio:1/1; } }
 .map-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-.office-map-panel { --office-map-height: 410px; position: relative; }
+.office-map-panel { position: relative; }
 .office-map-panel > [hidden] { display: none !important; }
 .office-oap {
   position: absolute;
@@ -665,11 +665,10 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .office-oap:is(.is-loading, .is-ready) { position: relative; }
 .office-oap.is-ready { visibility: visible; }
 .office-oap.is-ready:not([hidden]) ~ .office-map-directions { display: none; }
-.office-oap-canvas { width: 100%; height: var(--office-map-height); }
+.office-oap-canvas { width: 100%; height: 350px; }
 @media (min-width: 960px) {
-  .office-map-panel { --office-map-height: 560px; }
   .office-grid:has(.office-oap.is-ready:not([hidden])) { align-items: stretch; }
-  .office-oap { min-height: var(--office-map-height); }
+  .office-oap { min-height: 352px; }
   .office-oap.is-ready { height: 100%; }
   .office-oap .office-oap-canvas { position: absolute; inset: 0; height: 100%; }
 }
@@ -678,17 +677,16 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   top: 12px;
   left: 12px;
   z-index: 2;
-  max-width: calc(100% - 24px);
-  padding: 8px 12px;
+  padding: 12px 14px;
   border-radius: 6px;
   background: #fff;
   box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
 }
-.office-oap-card address { margin: 0; font-size: 15px; font-style: normal; line-height: 1.35; }
+.office-oap-card address { margin: 0 0 4px; font-size: 15px; font-style: normal; line-height: 1.5; }
 .office-oap-card a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   color: var(--blue);
   font-size: 15px;
   font-weight: 600;
@@ -711,8 +709,13 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .office-oap .maplibregl-popup-content { padding: 10px 28px 10px 14px; font-size: 14px; line-height: 1.4; }
 .office-oap .maplibregl-popup-close-button { padding: 4px 8px; color: #000; font-size: 18px; }
 @media (max-width: 600px) {
+  .office-map-panel { --office-map-height: 410px; }
+  .office-oap-canvas { height: var(--office-map-height); }
+  .map-frame { min-height: var(--office-map-height); }
   .office-oap-card { top: 8px; left: 8px; max-width: calc(100% - 16px); padding: 6px 10px; }
   .office-oap-card address, .office-oap-card a { font-size: 14px; }
+  .office-oap-card address { margin-bottom: 0; line-height: 1.35; }
+  .office-oap-card a { min-height: 32px; }
   .office-oap .office-oap-directions { bottom: 40px; left: 8px; font-size: 14px; }
 }
 .directions{ margin-top:16px; }
