@@ -123,7 +123,7 @@ ul,ol{ margin:0; padding:0; }
 .header-actions{ display:flex; align-items:center; gap:12px; flex:none; }
 .header-actions .btn{ min-height:46px; padding:.55rem 1.05rem; font-size:1rem; }
 @media (min-width:1280px){
-  .site-header .header-inner{ max-width:1440px; padding-inline:12px; gap:10px; }
+  .site-header .header-inner{ width:max-content; min-width:1224px; max-width:min(100%, 1300px); padding-inline:12px; gap:14px; }
   .main-nav{ display:block; }
   .main-nav ul { gap: clamp(2px, calc(4vw - 49px), 8px); padding: 3px 4px; border: 1px solid #e0ebe5; border-radius: 999px; background: #f4f8f6; }
   .main-nav a{ font-size:.9375rem; }
@@ -137,6 +137,7 @@ ul,ol{ margin:0; padding:0; }
 .site-header .btn-call { border-radius: 12px; box-shadow: 0 3px 8px rgb(18 92 72 / 17%); }
 .header-actions .header-appointment { display: none; }
 @media (min-width: 960px) {
+  .site-header .logo { width: 198px; }
   .header-actions .header-appointment { display: inline-flex; border: 1px solid #a6c6da; border-radius: 12px; background: #f5faff; }
   .header-actions .header-appointment:hover { border-color: var(--blue); background: #e8f4fc; }
 }
