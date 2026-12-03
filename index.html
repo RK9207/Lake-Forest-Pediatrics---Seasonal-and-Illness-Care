@@ -1048,19 +1048,22 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   .header-inner { gap: 8px; }
   .site-header .logo { flex: 0 1 184px; min-width: 0; }
   .mobile-nav-toggle:not([hidden]) {
-    display: grid;
+    display: inline-flex;
     flex: none;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    font-weight: 700;
     border: 1px solid #a6c6da;
     border-radius: 12px;
     background: #f5faff;
     color: var(--blue);
     cursor: pointer;
   }
-  .mobile-nav-toggle svg { width: 22px; height: 22px; }
+  .mobile-nav-toggle svg { width: 22px; height: 22px; flex: none; }
   .mobile-nav-toggle [data-close-icon],
   .mobile-nav-toggle[aria-expanded="true"] [data-menu-icon] { display: none; }
   .mobile-nav-toggle[aria-expanded="true"] [data-close-icon] { display: block; }
@@ -1175,11 +1178,12 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     <a class="logo" href="https://lakeforestpediatrics.com/">
       <img src="https://files.leadconnectorhq.com/file/6b05e59ed40dd20617f91865/lake-forest-pediatrics-logo.png" alt="Lake Forest Pediatric Associates" width="384" height="118">
     </a>
-    <button class="mobile-nav-toggle" type="button" aria-label="Page menu" aria-controls="page-navigation" aria-expanded="false" hidden>
+    <button class="mobile-nav-toggle" type="button" aria-controls="page-navigation" aria-expanded="false" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
         <path data-menu-icon d="M4 6h16M4 12h16M4 18h16"/>
         <path data-close-icon d="m6 6 12 12M18 6 6 18"/>
       </svg>
+      <span>Menu</span>
     </button>
     <nav class="main-nav" id="page-navigation" aria-label="On this page">
       <ul>
