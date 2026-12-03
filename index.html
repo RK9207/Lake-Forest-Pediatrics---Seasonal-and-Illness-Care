@@ -100,11 +100,9 @@ ul,ol{ margin:0; padding:0; }
 @media (max-width:759px){
   .header-inner{ gap:10px; }
   .site-header .logo{ flex:0 1 184px; min-width:0; }
-  .header-actions .btn{ white-space:nowrap; }
 }
 @media (max-width:360px){
   .site-header .header-inner{ padding-inline:14px; }
-  .site-header .header-actions .btn{ padding-inline:10px; font-size:.9rem; }
 }
 .main-nav{ display:none; }
 .main-nav ul{ list-style:none; display:flex; }
@@ -133,13 +131,10 @@ ul,ol{ margin:0; padding:0; }
 }
 @media (min-width:1280px) and (max-width:1359px){ .main-nav a{ font-size:.875rem; } }
 @media (max-width:759px){
-  .header-actions .hide-mobile{ display:none !important; }
-  .header-actions .btn{ min-height:44px; padding:.5rem .95rem; font-size:.98rem; }
+  .header-actions{ display:none; }
 }
 
 .site-header .btn-call { border-radius: 12px; box-shadow: 0 3px 8px rgb(18 92 72 / 17%); }
-.site-header .btn-outline { border: 1px solid #a6c6da; border-radius: 12px; background: #f5faff; }
-.site-header .btn-outline:hover { border-color: var(--blue); background: #e8f4fc; }
 
 /* ---------- Hero ---------- */
 .hero{ padding:clamp(32px, 5vw, 68px) 0; }
@@ -1047,7 +1042,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 @media (max-width: 759px), (max-width: 959px) and (max-height: 600px) and (pointer: coarse) {
   .header-inner { gap: 8px; }
   .site-header .logo { flex: 0 1 184px; min-width: 0; }
-  .site-header .btn-outline { min-height: 44px; padding: 6px 8px; font-size: .875rem; text-align: center; }
   .mobile-nav-toggle:not([hidden]) {
     display: grid;
     flex: none;
@@ -1097,9 +1091,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   .hero-lead { margin-block: 16px 20px; line-height: 1.55; }
   .hero-access { margin-top: 18px; }
   .care-tests dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-}
-@media (max-width: 360px) {
-  .site-header .btn-outline { max-width: 8rem; white-space: normal; }
 }
 
 @media (max-width: 759px) {
@@ -1199,7 +1190,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       <a class="btn btn-call hide-mobile js-tel" href="tel:+18472951220">
         <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us <span class="js-phone">(847) 295-1220</span>
       </a>
-      <button class="btn btn-outline js-open-form" type="button">Request Appointment</button>
     </div>
   </div>
 </header>
