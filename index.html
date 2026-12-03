@@ -545,6 +545,12 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
 .team-support > div + div { border-top: 1px solid #cfe2df; }
 .team-support h3 { margin: 0 0 6px; font-size: 1.0625rem; }
 .team-support p { margin: 0; color: var(--ink-2); }
+@media (width < 860px) {
+  .team-grid { grid-template-areas: "title" "portrait" "description" "roles" "support"; }
+  .team-intro { display: contents; }
+  .team-intro h2 { grid-area: title; margin-bottom: 0; }
+  .team-intro p { grid-area: description; }
+}
 @media (min-width: 860px) {
   .team-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
