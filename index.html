@@ -135,6 +135,11 @@ ul,ol{ margin:0; padding:0; }
 }
 
 .site-header .btn-call { border-radius: 12px; box-shadow: 0 3px 8px rgb(18 92 72 / 17%); }
+.header-actions .header-appointment { display: none; }
+@media (min-width: 960px) {
+  .header-actions .header-appointment { display: inline-flex; border: 1px solid #a6c6da; border-radius: 12px; background: #f5faff; }
+  .header-actions .header-appointment:hover { border-color: var(--blue); background: #e8f4fc; }
+}
 
 /* ---------- Hero ---------- */
 .hero{ padding:clamp(32px, 5vw, 68px) 0; }
@@ -1190,6 +1195,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       <a class="btn btn-call hide-mobile js-tel" href="tel:+18472951220">
         <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us <span class="js-phone">(847) 295-1220</span>
       </a>
+      <button class="btn btn-outline js-open-form header-appointment" type="button" aria-haspopup="dialog">Request Appointment</button>
     </div>
   </div>
 </header>
