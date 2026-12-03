@@ -2053,7 +2053,8 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     setText(".js-access-schedule-title", o ? o.name + " office and Morning Sick Call hours" : "Office and Morning Sick Call hours");
     setText(".js-access-saturday", !o ? "Lake Bluff and Lindenhurst only. Office hours 8 a.m.–12 p.m.. Morning Sick Call 8–9 a.m." :
       o.saturday ? "Office hours 8 a.m.–12 p.m.. Morning Sick Call 8–9 a.m." : "Vernon Hills is closed. Lake Bluff and Lindenhurst offer Morning Sick Call 8–9 a.m.");
-    renderGoogleReviews(o, key);
+    const reviewKey = o ? key : "lake-bluff";
+    renderGoogleReviews(OFFICES[reviewKey], reviewKey);
     setText(".js-at-office", o ? o.name + " office" : "");
     setText("[data-selected-office-name]", o ? o.name + " office" : "");
     document.querySelector("[data-selected-office]").hidden = !o;
