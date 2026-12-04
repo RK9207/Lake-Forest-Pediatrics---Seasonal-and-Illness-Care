@@ -193,7 +193,7 @@ a.chip{ display:inline-flex; align-items:center; text-decoration:none; }
     grid-row: 1;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "feature preparation" "feature phone";
+    grid-template-areas: "feature comfort" "feature phone";
     gap: 8px;
     justify-self: center;
     width: min(100%, 600px);
@@ -206,8 +206,8 @@ a.chip{ display:inline-flex; align-items:center; text-decoration:none; }
   }
   .hero-media > [data-image-id]:nth-child(even) { align-self: stretch; }
   .hero-media > [data-image-id] + [data-image-id] { margin-top: 0; }
-  .hero-media > [data-image-id="IMG-HERO-01"] { grid-area: feature; }
-  .hero-media > [data-image-id="IMG-HERO-03"] { grid-area: preparation; }
+  .hero-media > [data-image-id="IMG-HERO-01"] { grid-area: comfort; }
+  .hero-media > [data-image-id="IMG-HERO-03"] { grid-area: feature; }
   .hero-media > [data-image-id="IMG-HERO-02"] { grid-area: phone; }
   .hero-media img { height: 100%; aspect-ratio: auto; }
 }
@@ -1248,7 +1248,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
     </div>
     <div class="hero-media">
       <div data-image-id="IMG-HERO-03">
-        <img src="https://files.leadconnectorhq.com/file/6b12d5bb829dd52dd5f065c8/pediatric-sick-visit-symptoms.webp" width="1200" height="900" decoding="async"
+        <img src="https://files.leadconnectorhq.com/file/6b12d5bb829dd52dd5f065c8/pediatric-sick-visit-symptoms.webp" fetchpriority="high" width="1200" height="900" decoding="async"
              alt="A child talks with a pediatric clinician while a parent sits beside her">
       </div>
       <div data-image-id="IMG-HERO-02">
@@ -1256,7 +1256,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
              alt="A caregiver talks on the phone while a child leans against her shoulder">
       </div>
       <div data-image-id="IMG-HERO-01">
-        <img src="https://files.leadconnectorhq.com/file/6b0b51c43abd658855176f44/h1-caregiver-comforting-child.webp" fetchpriority="high" width="1200" height="900" decoding="async"
+        <img src="https://files.leadconnectorhq.com/file/6b0b51c43abd658855176f44/h1-caregiver-comforting-child.webp" width="1200" height="900" decoding="async"
              alt="A caregiver rests a hand on a child's forehead as they sit on a sofa">
       </div>
     </div>
