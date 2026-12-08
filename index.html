@@ -91,6 +91,7 @@ ul,ol{ margin:0; padding:0; }
 .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:24px; height:var(--header-h); }
 .logo{ display:inline-flex; align-items:center; flex:none; }
 .site-header .logo{ width:clamp(212.5px, 17vw, 244.375px); }
+.site-header .logo picture { display: block; width: 100%; }
 .site-header .logo img{ width:100%; height:auto; }
 @media (max-width:360px){
   .site-header .header-inner{ padding-inline:14px; }
@@ -1049,6 +1050,9 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   .main-nav a:focus-visible { outline-offset: -3px; }
   html { scroll-padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 12px); }
 }
+@media (min-width: 600px) and (max-width: 959px) {
+  .site-header .logo { flex: 0 1 260px; min-width: 0; }
+}
 @media (max-width: 759px) {
   .section { padding-block: 40px; }
   .team-portrait img { aspect-ratio: 640 / 380; object-fit: cover; }
@@ -1091,7 +1095,10 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="https://lakeforestpediatrics.com/">
-      <img src="https://files.leadconnectorhq.com/file/6b05e59ed40dd20617f91865/lake-forest-pediatrics-logo.png" alt="Lake Forest Pediatric Associates" width="384" height="118">
+      <picture>
+        <source media="(min-width: 600px) and (max-width: 959px)" srcset="https://lakeforestpediatrics.com/wp-content/uploads/2026/05/logo.png" width="600" height="166">
+        <img src="https://files.leadconnectorhq.com/file/6b05e59ed40dd20617f91865/lake-forest-pediatrics-logo.png" alt="Lake Forest Pediatric Associates" width="384" height="118">
+      </picture>
     </a>
     <button class="mobile-nav-toggle" type="button" aria-controls="page-navigation" aria-expanded="false" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
