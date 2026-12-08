@@ -959,47 +959,10 @@ html.modal-open{ overflow:hidden; }
 .dialog-intro p{ margin:0 auto 10px; }
 .dialog-intro a{ font-weight:700; white-space:nowrap; }
 .dialog-office-options{ justify-content:center; padding:0 14px 16px; }
-html:has(.office-picker-dialog[open]){ overflow:hidden; }
-.office-picker-dialog { width: min(530px, calc(100% - 24px)); background: #fff; }
-.office-picker-title {
-  margin: 0;
-  padding: 15px 18px 13px;
-  border-bottom: 1px solid var(--line);
-  font-size: clamp(1.25rem, 4.5vw, 1.55rem);
-  line-height: 1.2;
-}
-.office-picker-list { display: grid; gap: 10px; padding: 16px 18px 0; }
-.office-picker-card {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-  padding: 11px 12px;
-  border: 1px solid #829a93;
-  border-radius: 9px;
-  color: var(--ink);
-  text-decoration: none;
-}
-.office-picker-card strong { color: #155953; }
-.office-picker-card span { font-size: .9375rem; line-height: 1.4; }
-.office-picker-card:hover { border-color: #155953; background: #f2f8f5; color: var(--ink); }
-.office-picker-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.office-picker-footer { margin: 0; padding: 8px 18px 14px; text-align: center; }
-.office-picker-skip {
-  min-height: 44px;
-  padding: 0 8px;
-  border: 0;
-  background: transparent;
-  color: var(--blue);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: .18em;
-  cursor: pointer;
-}
-.office-picker-skip:hover { color: var(--ink); }
 .form-frame{ padding:4px 14px 16px; }
 .form-frame iframe{ display:block; width:100%; margin-inline:auto; }
 @media (max-width:559px){
-  .appt-dialog:not(.office-picker-dialog){ width:100%; max-width:100%; height:100dvh; max-height:100dvh; margin:0; border-radius:0; }
+  #appt-dialog{ width:100%; max-width:100%; height:100dvh; max-height:100dvh; margin:0; border-radius:0; }
 }
 
 /* ---------- Mode toggles (overview vs. selected office) ---------- */
@@ -1121,49 +1084,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 </head>
 
 <body data-mode="overview" data-office="">
-<dialog class="appt-dialog office-picker-dialog" id="office-picker-dialog" aria-labelledby="office-picker-title">
-  <h2 class="office-picker-title" id="office-picker-title">Choose the office that’s most convenient for you</h2>
-  <div class="office-picker-list" role="group" aria-label="Office choices">
-    <a class="office-picker-card" href="?location=lake-bluff" aria-labelledby="picker-lake-bluff-name" aria-describedby="picker-lake-bluff-address">
-      <strong id="picker-lake-bluff-name">Lake Bluff</strong>
-      <span id="picker-lake-bluff-address">917 Sherwood Drive, Lake Bluff, IL 60044</span>
-    </a>
-    <a class="office-picker-card" href="?location=lindenhurst" aria-labelledby="picker-lindenhurst-name" aria-describedby="picker-lindenhurst-address">
-      <strong id="picker-lindenhurst-name">Lindenhurst</strong>
-      <span id="picker-lindenhurst-address">2592 Grand Avenue, Lindenhurst, IL 60046</span>
-    </a>
-    <a class="office-picker-card" href="?location=vernon-hills" aria-labelledby="picker-vernon-hills-name" aria-describedby="picker-vernon-hills-address">
-      <strong id="picker-vernon-hills-name">Vernon Hills</strong>
-      <span id="picker-vernon-hills-address">565 Lakeview Pkwy, Suite 105, Vernon Hills, IL 60061</span>
-    </a>
-  </div>
-  <form method="dialog" class="office-picker-footer">
-    <button class="office-picker-skip" type="submit">Skip for now</button>
-  </form>
-</dialog>
-<script>
-(() => {
-  const picker = document.getElementById("office-picker-dialog");
-  const pageUrl = new URL(window.location.href);
-  const normalize = (value) => (value ?? "").toLowerCase().replace(/[^a-z]/g, "");
-  const requestedOffice = normalize(pageUrl.searchParams.get("location"));
-  const links = [...picker.querySelectorAll("a")];
-  const officeKeys = links.map((link) => new URL(link.href).searchParams.get("location"));
-  const selectedOffice = officeKeys.find((key) => normalize(key) === requestedOffice);
-
-  document.body.dataset.office = selectedOffice ?? "";
-  if (selectedOffice || typeof picker.showModal !== "function") return;
-
-  links.forEach((link, index) => {
-    const destination = new URL(pageUrl);
-    destination.searchParams.set("location", officeKeys[index]);
-    destination.searchParams.delete("request");
-    destination.hash = "";
-    link.href = destination.href;
-  });
-  picker.showModal();
-})();
-</script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 
 
@@ -1218,7 +1138,7 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 id="hero-title">Pediatric sick visits <span>in <span class="js-city">Lake County</span>, IL</span></h1>
-      <p class="hero-lead">We see patients <strong>from birth through age 22</strong>. Call for <strong>same-day sick visits when available</strong>. We offer <strong>on-site flu, RSV, and strep testing</strong> when recommended.</p>
+      <p class="hero-lead">Care for every stage, from birth through age 22. Feeling sick? Same-day sick visits are available when possible, with on-site flu, RSV, and strep testing for quick answers.</p>
       <div class="cta-row">
         <a class="btn btn-call btn-lg js-tel" href="tel:+18472951220">
           <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Us <span class="js-phone">(847) 295-1220</span>
@@ -2102,7 +2022,9 @@ body[data-mode="office"] .only-overview{ display:none !important; }
   }
 
   var params = new URLSearchParams(window.location.search);
-  var initial = document.body.dataset.office || null;
+  const normalizeOffice = (value) => (value ?? "").toLowerCase().replace(/[^a-z]/g, "");
+  const requestedOffice = normalizeOffice(params.get("location"));
+  const initial = Object.keys(OFFICES).find((key) => normalizeOffice(key) === requestedOffice) ?? null;
 
   $$("[data-office-option], .footer-office-link").forEach(function(link){
     var destination = new URL(link.href);
