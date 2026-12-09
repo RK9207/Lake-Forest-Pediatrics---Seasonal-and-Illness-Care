@@ -501,65 +501,6 @@ h3{ font-size:clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight:700; }
   .care-guidance ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
 }
 
-/* ---------- Team ---------- */
-.team { background: var(--wash); }
-.team-grid {
-  display: grid;
-  grid-template-areas: "intro" "portrait" "roles" "support";
-  gap: clamp(20px, 3vw, 36px);
-}
-.team-intro { grid-area: intro; }
-.team-intro h2 { margin-bottom: 14px; letter-spacing: -.025em; text-wrap: balance; }
-.team-intro p { max-width: none; margin: 0 0 10px; text-wrap: pretty; color: var(--ink-2); font-size: 1.125rem; }
-.team-portrait {
-  grid-area: portrait;
-  width: min(100%, 660px);
-  margin: 0;
-  padding: clamp(5px, 1vw, 10px);
-  border: 1px solid #cfe2df;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 14px 34px rgb(24 40 36 / 9%);
-}
-.team-portrait img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.team-roles { grid-area: roles; display: grid; gap: clamp(12px, 1.6vw, 20px); margin: 0; }
-.team-roles > div {
-  padding: clamp(16px, 2.25vw, 26px);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--green);
-  border-radius: 14px;
-  background: #fff;
-}
-.team-roles dt { margin: 0 0 7px; font-size: 1.125rem; font-weight: 700; }
-.team-roles dd { margin: 0; color: var(--ink-2); }
-.team-support {
-  grid-area: support;
-  display: grid;
-  border: 1px solid #cfe2df;
-  border-radius: 14px;
-  background: #e8f2ef;
-}
-.team-support > div { padding: clamp(16px, 2.25vw, 24px); }
-.team-support > div + div { border-top: 1px solid #cfe2df; }
-.team-support h3 { margin: 0 0 6px; font-size: 1.0625rem; }
-.team-support p { margin: 0; color: var(--ink-2); }
-@media (width < 860px) {
-  .team-grid { grid-template-areas: "title" "portrait" "description" "roles" "support"; }
-  .team-intro { display: contents; }
-  .team-intro h2 { grid-area: title; margin-bottom: 0; }
-  .team-intro p { grid-area: description; }
-}
-@media (min-width: 860px) {
-  .team-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
-    grid-template-areas: "intro portrait" "roles roles" "support support";
-    align-items: center;
-    column-gap: clamp(32px, 5vw, 68px);
-  }
-  .team-roles, .team-support { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .team-support > div + div { border-top: 0; border-inline-start: 1px solid #cfe2df; }
-}
-
 /* ---------- Reviews ---------- */
 #reviews [hidden] { display: none !important; }
 .reviews-label { margin: 0 0 8px; color: #5d3148; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -1059,7 +1000,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
 }
 @media (max-width: 759px) {
   .section { padding-block: 40px; }
-  .team-portrait img { aspect-ratio: 640 / 380; object-fit: cover; }
   .section-head { margin-bottom: 24px; }
   .trust-strip li { padding-block: 10px; }
   .trust-strip span { margin-top: 2px; }
@@ -1115,7 +1055,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
       <ul>
         <li><a href="#getting-seen">Sick Visits</a></li>
         <li><a href="#testing">On-Site Tests</a></li>
-        <li><a href="#team">Care Team</a></li>
         <li><a href="#reviews">Google Reviews</a></li>
         <li><a href="#office">Location</a></li>
         <li><a href="#faq">FAQs</a></li>
@@ -1344,50 +1283,6 @@ body[data-mode="office"] .only-overview{ display:none !important; }
           <li>Rashes, persistent stomach, ear, or head pain, or other symptoms that aren’t improving</li>
         </ul>
         <p>For trouble breathing, extreme sleepiness, or signs of dehydration, see the <a href="#er-title">emergency guidance</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 4a. PEDIATRIC TEAM ================= -->
-<section class="section team" id="team" aria-labelledby="team-title">
-  <div class="wrap team-grid">
-    <div class="team-intro">
-      <h2 class="h2" id="team-title">Meet the team behind your child’s sick visit</h2>
-      <p>Our pediatricians and nurse practitioners see children who are sick. During the visit, they’ll explain what they find and talk through what to do next.</p>
-    </div>
-
-    <figure class="team-portrait">
-      <img src="https://files.leadconnectorhq.com/file/6b0d818231e916138b29e956/team-photo-lake-forest-pediatrics.jpg" alt="Lake Bluff support staff posing together at a 2018 holiday luncheon" width="640" height="380" loading="lazy" decoding="async">
-    </figure>
-
-    <dl class="team-roles">
-      <div>
-        <dt>Board-certified pediatricians</dt>
-        <dd>Certified by the American Board of Pediatrics, they evaluate your child’s symptoms and discuss care options with you.</dd>
-      </div>
-      <div>
-        <dt>Nurse practitioners</dt>
-        <dd>With master’s-level or higher nursing degrees and advanced pediatric training, they evaluate and care for children during sick visits.</dd>
-      </div>
-      <div>
-        <dt>RN patient educators</dt>
-        <dd>Registered nurses trained in pediatric telephone medicine help you decide whether your child needs a visit.</dd>
-      </div>
-    </dl>
-
-    <div class="team-support">
-      <div>
-        <h3>21 providers across Lake County</h3>
-        <p>Our team includes 14 pediatricians and 7 nurse practitioners across our Lake Bluff, Lindenhurst, and Vernon Hills offices.</p>
-      </div>
-      <div>
-        <h3>Sick visits and phone guidance</h3>
-        <p>Our pediatricians and nurse practitioners set aside time for sick visits on days the offices are open. Same-day visits depend on availability. Medical professionals are on call 24/7.</p>
-      </div>
-      <div>
-        <h3>Hospital affiliations</h3>
-        <p>Physicians from our practice are on staff at Northwestern Medicine Catherine Gratz Griffin Lake Forest Hospital and Ann &amp; Robert H. Lurie Children’s Hospital of Chicago.</p>
       </div>
     </div>
   </div>
